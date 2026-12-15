@@ -1,0 +1,13 @@
+node_modules
+dist
+_site
+.DS_Store
+*.tsbuildinfo
+*.local
+.impeccable
+curated-app/.impeccable
+old/Website/.clippy
+old/Website/SS
+old/Website/*.zip
+old/Website/*.tar.gz
+old/Website/CURATED-*.html
