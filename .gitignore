@@ -1,11 +1,12 @@
 node_modules
 dist
 _site
+.netlify
 .DS_Store
 *.tsbuildinfo
 *.local
 .impeccable
-curated-app/.impeccable
+old/runner/.impeccable
 old/Website/.clippy
 old/Website/SS
 old/Website/*.zip

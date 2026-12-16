@@ -24,5 +24,5 @@
     "noUnusedParameters": false,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src", "../old/Website/App.tsx"]
+  "include": ["src", "../Website/App.tsx"]
 }

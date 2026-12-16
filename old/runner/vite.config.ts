@@ -5,7 +5,7 @@ import react from "@vitejs/plugin-react";
 const CONTAINER_ASSET_PREFIX = "container:///mnt/data/src/assets/";
 
 function resolveContainerAssets(): Plugin {
-  const assetsDir = path.resolve(__dirname, "../old/Website/assets");
+  const assetsDir = path.resolve(__dirname, "../Website/assets");
   return {
     name: "resolve-container-assets",
     enforce: "pre",
@@ -29,7 +29,7 @@ function resolveContainerAssets(): Plugin {
 }
 
 export default defineConfig({
-  base: "/curated-vandu/old/",
+  base: process.env.VITE_BASE_PATH || "/curated-vandu/old/",
   plugins: [resolveContainerAssets(), react()],
   css: {
     postcss: __dirname,

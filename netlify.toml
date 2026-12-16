@@ -1,0 +1,10 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  command = "cd old/runner && npm ci && VITE_BASE_PATH=/ npm run build"
+  publish = "old/runner/dist"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

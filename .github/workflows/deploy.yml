@@ -33,8 +33,8 @@ jobs:
           npm ci
           npm run build
 
-      - name: Build curated-app (Old + Enhance)
-        working-directory: curated-app
+      - name: Build old/runner (Old + Enhance)
+        working-directory: old/runner
         run: |
           npm ci
           npm run build
@@ -43,7 +43,7 @@ jobs:
         run: |
           mkdir -p _site/old
           cp -R curated-vandu/dist/. _site/
-          cp -R curated-app/dist/. _site/old/
+          cp -R old/runner/dist/. _site/old/
           touch _site/.nojekyll
 
       - name: Upload Pages artifact

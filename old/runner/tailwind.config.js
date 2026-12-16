@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ["./index.html", "../old/Website/App.tsx"],
+  content: ["./index.html", "../Website/App.tsx"],
   theme: {
     extend: {},
   },
