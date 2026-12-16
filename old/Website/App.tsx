@@ -188,6 +188,93 @@ const confetti = [
   { left: "64%", top: "10%", bg: "var(--sun)", delay: ".8s", size: 10 },
 ];
 
+function QtyInput({
+  value,
+  min = 1,
+  max = 9999,
+  ariaLabel,
+  className = "",
+  onCommit,
+}: {
+  value: number;
+  min?: number;
+  max?: number;
+  ariaLabel: string;
+  className?: string;
+  onCommit: (nextQty: number) => void;
+}) {
+  const [draft, setDraft] = useState(String(value));
+  const [focused, setFocused] = useState(false);
+
+  useEffect(() => {
+    if (!focused) setDraft(String(value));
+  }, [value, focused]);
+
+  const commitDraft = (raw: string) => {
+    if (raw === "") {
+      setDraft(String(value));
+      return;
+    }
+    const parsed = Number.parseInt(raw, 10);
+    if (!Number.isFinite(parsed)) {
+      setDraft(String(value));
+      return;
+    }
+    const clamped = Math.min(max, Math.max(min, parsed));
+    setDraft(String(clamped));
+    if (clamped !== value) onCommit(clamped);
+  };
+
+  return (
+    <input
+      type="text"
+      inputMode="numeric"
+      pattern="[0-9]*"
+      value={draft}
+      aria-label={ariaLabel}
+      onFocus={(e) => {
+        setFocused(true);
+        e.currentTarget.select();
+      }}
+      onBlur={() => {
+        setFocused(false);
+        commitDraft(draft);
+      }}
+      onChange={(e) => {
+        const cleaned = e.target.value.replace(/\D+/g, "").slice(0, 4);
+        setDraft(cleaned);
+        if (cleaned !== "") {
+          const parsed = Number.parseInt(cleaned, 10);
+          if (Number.isFinite(parsed) && parsed >= Math.max(1, min)) {
+            onCommit(Math.min(max, parsed));
+          }
+        }
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Enter") {
+          e.currentTarget.blur();
+        } else if (e.key === "Escape") {
+          e.preventDefault();
+          e.stopPropagation();
+          setDraft(String(value));
+          e.currentTarget.blur();
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          const next = Math.min(max, value + 1);
+          setDraft(String(next));
+          onCommit(next);
+        } else if (e.key === "ArrowDown") {
+          e.preventDefault();
+          const next = Math.max(min, value - 1);
+          setDraft(String(next));
+          if (next !== value) onCommit(next);
+        }
+      }}
+      className={`rounded-md bg-transparent text-center font-black tabular-nums outline-none focus:bg-white focus:ring-2 focus:ring-[var(--blue)] ${className}`}
+    />
+  );
+}
+
 export default function App() {
   const [page, setPage] = useState<PageId>("landing");
   const [category, setCategory] = useState<FilterCat>("all");
@@ -888,7 +975,20 @@ export default function App() {
                                 >
                                   <Minus className="h-3 w-3" />
                                 </button>
-                                <span className="min-w-[1.5ch] text-center text-[12px] font-black tabular-nums">{qty}</span>
+                                <QtyInput
+                                  value={qty}
+                                  min={0}
+                                  ariaLabel={`Quantity for ${g.name}`}
+                                  className="w-9 py-0.5 text-[12px] sm:w-10"
+                                  onCommit={(next) => {
+                                    if (next <= 0) {
+                                      setItemQty(g.name, 0);
+                                      setToast(`Removed ${g.name} from cart`);
+                                    } else {
+                                      setItemQty(g.name, next);
+                                    }
+                                  }}
+                                />
                                 <button
                                   type="button"
                                   onClick={(e) =>
@@ -1025,7 +1125,13 @@ export default function App() {
                   <div className="mt-6 flex flex-wrap items-center gap-3 rounded-[20px] border-2 border-black bg-[var(--paper)] p-3.5">
                     <div className="inline-flex items-center gap-2 rounded-full border-2 border-black bg-white px-2 py-1 shadow-[2px_2px_0_#000]">
                       <button type="button" onClick={() => setDetailQty((q) => Math.max(1, q - 1))} className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-[var(--sun)]" aria-label="Decrease quantity"><Minus className="h-4 w-4" /></button>
-                      <span className="min-w-[2ch] text-center text-sm font-black tabular-nums">{detailQty}</span>
+                      <QtyInput
+                        value={detailQty}
+                        min={1}
+                        ariaLabel={`Quantity for ${selected.name}`}
+                        className="w-11 py-1 text-sm focus:bg-[var(--sun)]/40"
+                        onCommit={setDetailQty}
+                      />
                       <button type="button" onClick={() => setDetailQty((q) => q + 1)} className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-[var(--sun)]" aria-label="Increase quantity"><Plus className="h-4 w-4" /></button>
                     </div>
                     <button
@@ -1139,7 +1245,19 @@ export default function App() {
                                   >
                                     <Minus className="h-3 w-3" />
                                   </button>
-                                  <span className="min-w-[2ch] text-center text-xs font-black tabular-nums">{qty}</span>
+                                  <QtyInput
+                                    value={qty}
+                                    min={0}
+                                    ariaLabel={`Cart quantity for ${product.name}`}
+                                    className="w-10 py-0.5 text-xs"
+                                    onCommit={(next) => {
+                                      if (next <= 0) {
+                                        removeCartItemAnimated(product.name);
+                                      } else {
+                                        setItemQty(product.name, next);
+                                      }
+                                    }}
+                                  />
                                   <button
                                     type="button"
                                     onClick={(e) => {
