@@ -23,6 +23,7 @@ export function App() {
   const [category, setCategory] = useState<FilterCat>('all');
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState<Product | null>(null);
+  const [selectedSlide, setSelectedSlide] = useState(0);
   const [cart, setCart] = useState<Record<string, number>>(loadStoredCart);
   const [courierId, setCourierId] = useState<string>(loadStoredCourierId);
   const [cartOpen, setCartOpen] = useState(false);
@@ -278,7 +279,10 @@ export function App() {
         onSearch={handleSearch}
         filtered={filtered}
         cart={cart}
-        onSelectProduct={setSelected}
+        onSelectProduct={(p, slideIdx = 0) => {
+          setSelected(p);
+          setSelectedSlide(slideIdx);
+        }}
         onAddToCart={addToCart}
         onSetItemQty={setItemQty}
         onOpenCart={() => setCartOpen(true)}
@@ -287,6 +291,7 @@ export function App() {
 
       <ProductDetailDialog
         selected={selected}
+        initialSlide={selectedSlide}
         onClose={() => setSelected(null)}
         onAddToCart={addToCart}
         onOpenCart={() => setCartOpen(true)}

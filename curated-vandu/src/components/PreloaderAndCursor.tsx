@@ -54,8 +54,30 @@ export function PreloaderAndCursor() {
 
     document.documentElement.classList.add('v5-cur-on');
 
+    const syncModalState = () => {
+      const hasOpenDialog = Boolean(document.querySelector('dialog[open]'));
+      document.documentElement.toggleAttribute('data-modal-open', hasOpenDialog);
+      if (hasOpenDialog) {
+        setCursor((prev) => (prev.visible ? { ...prev, visible: false } : prev));
+      }
+    };
+
+    const observer = new MutationObserver(syncModalState);
+    observer.observe(document.body, {
+      attributes: true,
+      childList: true,
+      subtree: true,
+      attributeFilter: ['open'],
+    });
+    syncModalState();
+
     const onMove = (e: PointerEvent) => {
       const target = e.target as HTMLElement | null;
+      if (target?.closest('dialog[open]')) {
+        document.documentElement.setAttribute('data-modal-open', '');
+        setCursor((prev) => (prev.visible ? { ...prev, visible: false } : prev));
+        return;
+      }
       const isHot = Boolean(
         target?.closest('a, button, [role="button"], [role="radio"], [role="tab"], input, label'),
       );
@@ -77,7 +99,9 @@ export function PreloaderAndCursor() {
     document.addEventListener('mouseleave', onLeave);
 
     return () => {
+      observer.disconnect();
       document.documentElement.classList.remove('v5-cur-on');
+      document.documentElement.removeAttribute('data-modal-open');
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerdown', onDown);
       window.removeEventListener('pointerup', onUp);

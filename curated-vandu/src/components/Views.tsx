@@ -5,9 +5,11 @@ import {
   Clock,
   Minus,
   PackageCheck,
+  Palette,
   Plus,
   Search,
   ShoppingBag,
+  Sparkles,
   X,
 } from 'lucide-react';
 import {
@@ -24,6 +26,8 @@ import {
 } from '../data/catalog';
 import { useInView } from '../hooks/useInView';
 import { useScrollRevealList } from '../hooks/useScrollReveal';
+import { ProductSlider } from './ProductSlider';
+import { QtyInput } from './QtyInput';
 
 interface ViewsProps {
   page: PageId;
@@ -34,7 +38,7 @@ interface ViewsProps {
   onSearch: (val: string) => void;
   filtered: Product[];
   cart: Record<string, number>;
-  onSelectProduct: (p: Product) => void;
+  onSelectProduct: (p: Product, slideIndex?: number) => void;
   onAddToCart: (p: Product, qty: number, sourceEl?: Element | null) => void;
   onSetItemQty: (name: string, nextQty: number) => void;
   onOpenCart: () => void;
@@ -46,7 +50,7 @@ function LandingView({
   onSelectProduct,
 }: {
   onGo: (id: PageId) => void;
-  onSelectProduct: (p: Product) => void;
+  onSelectProduct: (p: Product, slideIndex?: number) => void;
 }) {
   const [scrollP, setScrollP] = useState(0);
   const { ref: showcaseRef, inView: showcaseIn } = useInView<HTMLHeadingElement>(0.15);
@@ -74,7 +78,14 @@ function LandingView({
 
   return (
     <>
-      <section id="cur-hero" className="adb-ink h5-hero">
+      <section
+        id="cur-hero"
+        className="adb-ink h5-hero"
+        style={{
+          background:
+            'radial-gradient(circle at 82% 18%, rgba(22, 73, 255, 0.44), transparent 52%), linear-gradient(135deg, #0b1840 0%, #101010 56%, #14224a 100%)',
+        }}
+      >
         <div
           className="h5-hero__backdrop"
           aria-hidden="true"
@@ -102,7 +113,9 @@ function LandingView({
             <span className="h5-h1__a">
               <span className="h5-line">CURATED — The Art</span>
             </span>
-            <span className="h5-h1__b">of Gifting.</span>
+            <span className="h5-h1__b" style={{ color: 'var(--joy-sun)' }}>
+              of Gifting.
+            </span>
           </h1>
           <p className="h5-lead">
             Thoughtful corporate and seasonal gift sets with custom branding, personal unboxing, and
@@ -119,7 +132,7 @@ function LandingView({
             </button>
             <button
               type="button"
-              className="adb-btn adb-btn--secondary"
+              className="adb-btn adb-btn--lime"
               onClick={() => onGo('why')}
             >
               <span>Why CURATED</span>
@@ -146,12 +159,15 @@ function LandingView({
               style={{ maxWidth: '20ch' }}
             >
               <span>Corporate & seasonal editions,</span>
-              <span className="adb-serif-i">crafted to share.</span>
+              <span className="adb-serif-i" style={{ color: 'var(--joy-cobalt)' }}>
+                crafted to share.
+              </span>
             </h2>
             <button
               type="button"
               onClick={() => onGo('products')}
               className="adb-btn adb-btn--primary adb-btn--full-m"
+              style={{ backgroundColor: 'var(--joy-cobalt)', color: 'var(--adb-white)' }}
             >
               <span>Browse Full Catalog</span>
               <span className="adb-btn__arrow" aria-hidden="true">→</span>
@@ -164,13 +180,13 @@ function LandingView({
                 key={item.name}
                 type="button"
                 data-reveal-item
-                onClick={() => onSelectProduct(item)}
+                onClick={() => onSelectProduct(item, 0)}
                 className={`cur-trip-card adb-reveal ${showcaseIn ? 'is-in' : ''}`}
                 style={{ '--i': idx } as React.CSSProperties}
               >
                 <div className="cur-trip-card__media">
                   <img src={item.img} alt={item.name} />
-                  <span className="cur-prod-badge">
+                  <span className={`cur-prod-badge is-${item.category}`}>
                     <i aria-hidden="true" />
                     {item.category.toUpperCase()}
                   </span>
@@ -188,7 +204,7 @@ function LandingView({
                     style={{
                       fontSize: 15,
                       fontWeight: 700,
-                      color: 'var(--adb-ink)',
+                      color: 'var(--joy-cobalt)',
                       whiteSpace: 'nowrap',
                       fontVariantNumeric: 'tabular-nums',
                     }}
@@ -214,23 +230,33 @@ function WhyView({ onGo }: { onGo: (id: PageId) => void }) {
       num: '01',
       title: 'Your brand shines',
       desc: 'Logo, colors & company message sit neatly on the box and card.',
+      bg: 'var(--joy-sun)',
+      fg: '#101010',
     },
     {
       num: '02',
       title: 'Feels personal',
       desc: 'Not a mass template. Names & messages can differ for each receiver.',
+      bg: 'var(--joy-coral)',
+      fg: '#ffffff',
     },
     {
       num: '03',
       title: 'Big scale, safe',
       desc: 'Hundreds of boxes for many addresses. We handle assembly to delivery.',
+      bg: 'var(--joy-emerald)',
+      fg: '#ffffff',
     },
     {
       num: '04',
       title: 'Photo-ready',
       desc: 'The unboxing is beautiful. Receivers are proud to share it.',
+      bg: 'var(--joy-cobalt)',
+      fg: '#ffffff',
     },
   ];
+
+  const missionDots = ['var(--joy-sun)', 'var(--joy-coral)', 'var(--joy-emerald)'];
 
   return (
     <section ref={listRevealRef} className="adb-paper py-section cur-page-head cur-view-enter">
@@ -241,7 +267,9 @@ function WhyView({ onGo }: { onGo: (id: PageId) => void }) {
           style={{ maxWidth: '18ch' }}
         >
           <span>Not just a gift.</span>
-          <span className="adb-serif-i">A little party in a box.</span>
+          <span className="adb-serif-i" style={{ color: 'var(--joy-cobalt)' }}>
+            A little party in a box.
+          </span>
         </h1>
         <p className="text-lead" style={{ marginTop: 22 }}>
           CURATED started from one frustration: too many company gifts felt thoughtless. We turn
@@ -250,8 +278,12 @@ function WhyView({ onGo }: { onGo: (id: PageId) => void }) {
         </p>
 
         <div className="cur-vision-grid">
-          <div data-reveal-item className="adb-ink cur-monolith" style={{ background: 'var(--adb-ink)', color: 'var(--adb-paper)' }}>
-            <h2 style={{ margin: 0, fontSize: 13, fontWeight: 700, letterSpacing: '0.16em', color: 'var(--adb-lime)' }}>
+          <div
+            data-reveal-item
+            className="cur-monolith"
+            style={{ background: 'var(--joy-cobalt)', color: 'var(--adb-white)', borderColor: 'var(--joy-cobalt)' }}
+          >
+            <h2 style={{ margin: 0, fontSize: 13, fontWeight: 700, letterSpacing: '0.16em', color: 'var(--joy-sun)' }}>
               VISION
             </h2>
             <p style={{ margin: '18px 0 0', fontSize: 'clamp(22px, 2.2vw, 30px)', fontWeight: 500, lineHeight: 1.28 }}>
@@ -260,7 +292,7 @@ function WhyView({ onGo }: { onGo: (id: PageId) => void }) {
           </div>
 
           <div data-reveal-item className="cur-monolith" style={{ background: 'var(--adb-white)', color: 'var(--adb-ink)' }}>
-            <h2 style={{ margin: 0, fontSize: 13, fontWeight: 700, letterSpacing: '0.16em', color: 'var(--adb-graphite)' }}>
+            <h2 style={{ margin: 0, fontSize: 13, fontWeight: 700, letterSpacing: '0.16em', color: 'var(--joy-cobalt)' }}>
               MISSION
             </h2>
             <ul
@@ -276,15 +308,15 @@ function WhyView({ onGo }: { onGo: (id: PageId) => void }) {
                 'Curate contents that are useful & high-quality',
                 'Make every box feel personal',
                 'Deliver on time, no drama',
-              ].map((m) => (
+              ].map((m, i) => (
                 <li key={m} style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 16.5, fontWeight: 500 }}>
                   <span
                     style={{
-                      width: 8,
-                      height: 8,
+                      width: 10,
+                      height: 10,
                       borderRadius: '50%',
-                      background: 'var(--adb-lime)',
-                      border: '1px solid var(--adb-ink)',
+                      background: missionDots[i],
+                      border: '1px solid rgba(16,16,16,0.2)',
                       flex: 'none',
                     }}
                   />
@@ -298,7 +330,20 @@ function WhyView({ onGo }: { onGo: (id: PageId) => void }) {
         <ul className="v10k-list">
           {pillars.map((item) => (
             <li key={item.num} data-reveal-item className="v10k-row">
-              <span className="adb-num" style={{ fontSize: 22, color: 'var(--adb-graphite)' }}>
+              <span
+                className="adb-num"
+                style={{
+                  display: 'inline-grid',
+                  placeItems: 'center',
+                  width: 44,
+                  height: 36,
+                  borderRadius: 'var(--adb-radius)',
+                  background: item.bg,
+                  color: item.fg,
+                  fontSize: 18,
+                  fontWeight: 700,
+                }}
+              >
                 {item.num}
               </span>
               <h2 style={{ margin: 0, fontSize: 21, fontWeight: 700 }}>{item.title}</h2>
@@ -313,6 +358,7 @@ function WhyView({ onGo }: { onGo: (id: PageId) => void }) {
           <button
             type="button"
             className="adb-btn adb-btn--primary adb-btn--full-m"
+            style={{ backgroundColor: 'var(--joy-cobalt)', color: 'var(--adb-white)' }}
             onClick={() => onGo('products')}
           >
             <span>Explore Gift Sets</span>
@@ -348,7 +394,7 @@ function ProductsView({
   onSearch: (val: string) => void;
   filtered: Product[];
   cart: Record<string, number>;
-  onSelectProduct: (p: Product) => void;
+  onSelectProduct: (p: Product, slideIndex?: number) => void;
   onAddToCart: (p: Product, qty: number, sourceEl?: Element | null) => void;
   onSetItemQty: (name: string, nextQty: number) => void;
 }) {
@@ -377,11 +423,13 @@ function ProductsView({
               className={`text-display adb-lines ${headIn ? 'is-in' : ''}`}
             >
               <span>Curated sets,</span>
-              <span className="adb-serif-i">ready to brand.</span>
+              <span className="adb-serif-i" style={{ color: 'var(--joy-cobalt)' }}>
+                ready to brand.
+              </span>
             </h1>
             <p className="text-lead" style={{ marginTop: 14 }}>
-              Every set is curated, personal, and worth sharing. Contents can be adjusted to your
-              budget, theme, and company needs.
+              Every set is curated, personal, and worth sharing. Swipe product photos to preview
+              variations, or customize contents to your budget and company identity.
             </p>
           </div>
           <div style={{ fontSize: 13.5, fontWeight: 600, color: 'var(--adb-graphite)', fontVariantNumeric: 'tabular-nums' }}>
@@ -392,9 +440,9 @@ function ProductsView({
         <div className="cur-filter-bar">
           <div className="cur-filter-tabs" role="tablist" aria-label="Product categories">
             {([
-              { id: 'all' as FilterCat, label: `All · ${products.length}` },
-              { id: 'corporate' as FilterCat, label: `Corporate · ${corporateCount}` },
-              { id: 'seasonal' as FilterCat, label: `Seasonal · ${seasonalCount}` },
+              { id: 'all' as FilterCat, label: `All · ${products.length}`, cls: '' },
+              { id: 'corporate' as FilterCat, label: `Corporate · ${corporateCount}`, cls: 'is-corporate' },
+              { id: 'seasonal' as FilterCat, label: `Seasonal · ${seasonalCount}`, cls: 'is-seasonal' },
             ]).map((t) => (
               <button
                 key={t.id}
@@ -402,7 +450,7 @@ function ProductsView({
                 role="tab"
                 aria-selected={category === t.id}
                 onClick={() => onPickCategory(t.id)}
-                className={`cur-filter-tab ${category === t.id ? 'is-active' : ''}`}
+                className={`cur-filter-tab ${t.cls} ${category === t.id ? 'is-active' : ''}`}
               >
                 <span className="cur-filter-tab__dot" aria-hidden="true" />
                 <span>{t.label}</span>
@@ -437,32 +485,64 @@ function ProductsView({
           </label>
         </div>
 
+        {/* Product Customization Info Alert */}
+        <div className="cur-custom-alert" role="note" aria-label="Product customization information">
+          <div className="cur-custom-alert__lead">
+            <span className="cur-custom-alert__icon" aria-hidden="true">
+              <Sparkles size={17} />
+            </span>
+            <div>
+              <div style={{ fontSize: 14.5, fontWeight: 700, color: 'var(--adb-ink)' }}>
+                Custom Branding &amp; Contents Available on Every Set
+              </div>
+              <p style={{ margin: '3px 0 0', fontSize: 13.5, color: 'var(--adb-graphite)', lineHeight: 1.45 }}>
+                All gift sets can be customized with your logo, brand colors, personal greeting card,
+                ribbon, or adjusted items to fit your budget. No rigid minimum order.
+              </p>
+            </div>
+          </div>
+          <a
+            href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+              'Halo CURATED, saya ingin konsultasi customisasi gift set untuk brand/acara kami.',
+            )}`}
+            target="_blank"
+            rel="noopener"
+            className="adb-btn adb-btn--primary adb-btn--sm"
+            style={{ backgroundColor: 'var(--joy-cobalt)', color: 'var(--adb-white)' }}
+          >
+            <span>Discuss Custom Order</span>
+            <span className="adb-btn__arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+
         <div ref={gridRef} className="cur-prod-grid">
           {filtered.map((g) => {
             const qty = cart[g.name] ?? 0;
             const isExpanded = openContents === g.name;
             return (
               <article key={g.name} data-reveal-item className="cur-prod-card">
-                <button
-                  type="button"
-                  onClick={() => onSelectProduct(g)}
-                  className="cur-prod-card__imgwrap"
-                  aria-label={`View details — ${g.name}`}
-                >
-                  <img src={g.img} alt={g.name} loading="lazy" />
-                  <span className="cur-prod-badge">
-                    <i aria-hidden="true" />
-                    {g.category.toUpperCase()}
-                  </span>
-                </button>
+                <ProductSlider
+                  imgs={g.imgs}
+                  alt={g.name}
+                  aspect="4 / 3"
+                  badgeText={g.category.toUpperCase()}
+                  badgeTone={g.category}
+                  onImageClick={(slideIdx) => onSelectProduct(g, slideIdx)}
+                />
 
                 <div className="cur-prod-card__body">
                   <h2 className="cur-prod-card__title">
-                    <button type="button" onClick={() => onSelectProduct(g)}>
+                    <button type="button" onClick={() => onSelectProduct(g, 0)}>
                       {g.name}
                     </button>
                   </h2>
-                  <p className="cur-prod-card__price">{formatIdr(g.price)}</p>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+                    <p className="cur-prod-card__price">{formatIdr(g.price)}</p>
+                    <span className="cur-custom-chip">
+                      <Palette size={12} />
+                      <span>Customizable</span>
+                    </span>
+                  </div>
                   <p className="cur-prod-card__desc">{g.desc}</p>
 
                   <div
@@ -486,7 +566,11 @@ function ProductsView({
                           )
                         }
                         className="adb-btn adb-btn--primary adb-btn--sm"
-                        style={{ flex: '1 1 auto' }}
+                        style={{
+                          flex: '1 1 auto',
+                          backgroundColor: 'var(--joy-cobalt)',
+                          color: 'var(--adb-white)',
+                        }}
                       >
                         <Plus size={14} />
                         <span>Add to Cart</span>
@@ -500,7 +584,12 @@ function ProductsView({
                         >
                           <Minus size={13} />
                         </button>
-                        <span style={{ fontSize: 13, fontWeight: 700 }}>{qty}</span>
+                        <QtyInput
+                          value={qty}
+                          min={0}
+                          ariaLabel={`Quantity for ${g.name}`}
+                          onCommit={(next) => onSetItemQty(g.name, next)}
+                        />
                         <button
                           type="button"
                           onClick={(e) =>
@@ -520,7 +609,7 @@ function ProductsView({
 
                     <button
                       type="button"
-                      onClick={() => onSelectProduct(g)}
+                      onClick={() => onSelectProduct(g, 0)}
                       className="adb-btn adb-btn--secondary adb-btn--sm"
                     >
                       Details
@@ -545,7 +634,8 @@ function ProductsView({
                             padding: '4px 9px',
                             borderRadius: 4,
                             border: '1px solid var(--adb-line)',
-                            background: 'var(--adb-paper)',
+                            background: 'var(--joy-cobalt-soft)',
+                            color: 'var(--adb-ink)',
                             fontSize: 12,
                             fontWeight: 500,
                             overflowWrap: 'anywhere',
@@ -606,7 +696,9 @@ function OrderView() {
           className={`text-display adb-lines ${headIn ? 'is-in' : ''}`}
         >
           <span>From chat</span>
-          <span className="adb-serif-i">to delivered.</span>
+          <span className="adb-serif-i" style={{ color: 'var(--joy-cobalt)' }}>
+            to delivered.
+          </span>
         </h1>
         <p className="text-lead" style={{ marginTop: 14 }}>
           Four clear milestones from choosing your set to multi-address delivery.
@@ -618,12 +710,23 @@ function OrderView() {
               <div
                 style={{
                   display: 'flex',
-                  alignItems: 'baseline',
+                  alignItems: 'center',
                   justifyContent: 'space-between',
                   marginBottom: 18,
                 }}
               >
-                <span className="pz-bignum">{activeStep.n}</span>
+                <span
+                  className="pz-bignum"
+                  style={{
+                    display: 'inline-block',
+                    padding: '6px 14px',
+                    borderRadius: 'var(--adb-radius)',
+                    background: activeStep.color,
+                    color: activeStep.fg,
+                  }}
+                >
+                  {activeStep.n}
+                </span>
                 <span style={{ fontSize: 13.5, color: 'var(--adb-graphite)', fontVariantNumeric: 'tabular-nums' }}>
                   Step {activeIdx + 1} / {orderSteps.length} · {activeStep.timing}
                 </span>
@@ -646,11 +749,11 @@ function OrderView() {
                   <li key={b} style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 14.5 }}>
                     <span
                       style={{
-                        width: 7,
-                        height: 7,
+                        width: 8,
+                        height: 8,
                         borderRadius: '50%',
-                        background: 'var(--adb-lime)',
-                        border: '1px solid var(--adb-ink)',
+                        background: activeStep.color,
+                        border: '1px solid rgba(16,16,16,0.2)',
                         flex: 'none',
                       }}
                     />
@@ -671,19 +774,25 @@ function OrderView() {
                   data-reveal-item
                   onClick={() => setActiveIdx(idx)}
                   className={`pz-step ${active ? 'is-active' : ''}`}
+                  style={active ? { borderColor: s.color } : undefined}
                 >
-                  <span className="pz-node">{s.n}</span>
+                  <span
+                    className="pz-node"
+                    style={active ? { background: s.color, color: s.fg, borderColor: s.color } : undefined}
+                  >
+                    {s.n}
+                  </span>
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, alignItems: 'center' }}>
                     <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--adb-graphite)', fontVariantNumeric: 'tabular-nums' }}>
                       {s.n} · {s.timing}
                     </span>
                     <span
                       style={{
-                        width: 8,
-                        height: 8,
+                        width: 10,
+                        height: 10,
                         borderRadius: '50%',
-                        background: active ? 'var(--adb-lime)' : 'transparent',
-                        border: '1px solid var(--adb-ink)',
+                        background: active ? s.color : 'transparent',
+                        border: `1.5px solid ${active ? s.color : 'var(--adb-ink)'}`,
                       }}
                     />
                   </div>
@@ -700,8 +809,8 @@ function OrderView() {
         </div>
 
         <div className="cur-vision-grid" style={{ marginTop: 40 }}>
-          <div className="cur-monolith" style={{ background: 'var(--adb-white)', display: 'flex', gap: 16, alignItems: 'flex-start' }}>
-            <PackageCheck size={24} style={{ flex: 'none', marginTop: 2 }} />
+          <div className="cur-monolith" style={{ background: 'var(--joy-sun-soft)', display: 'flex', gap: 16, alignItems: 'flex-start' }}>
+            <PackageCheck size={24} style={{ flex: 'none', marginTop: 2, color: 'var(--joy-cobalt)' }} />
             <div>
               <h2 style={{ margin: 0, fontSize: 18, fontWeight: 700 }}>Flexible minimum order</h2>
               <p style={{ margin: '6px 0 0', fontSize: 14.5, color: 'var(--adb-graphite)' }}>
@@ -709,8 +818,8 @@ function OrderView() {
               </p>
             </div>
           </div>
-          <div className="cur-monolith" style={{ background: 'var(--adb-white)', display: 'flex', gap: 16, alignItems: 'flex-start' }}>
-            <Clock size={24} style={{ flex: 'none', marginTop: 2 }} />
+          <div className="cur-monolith" style={{ background: 'var(--joy-emerald-soft)', display: 'flex', gap: 16, alignItems: 'flex-start' }}>
+            <Clock size={24} style={{ flex: 'none', marginTop: 2, color: 'var(--joy-emerald)' }} />
             <div>
               <h2 style={{ margin: 0, fontSize: 18, fontWeight: 700 }}>Lead time: 7–14 working days</h2>
               <p style={{ margin: '6px 0 0', fontSize: 14.5, color: 'var(--adb-graphite)' }}>
@@ -726,8 +835,8 @@ function OrderView() {
             marginTop: 24,
             padding: 'clamp(24px, 3vw, 36px)',
             borderRadius: 'var(--adb-radius)',
-            background: 'var(--adb-ink)',
-            color: 'var(--adb-paper)',
+            background: 'var(--joy-cobalt)',
+            color: 'var(--adb-white)',
             display: 'flex',
             flexWrap: 'wrap',
             alignItems: 'center',
@@ -739,15 +848,15 @@ function OrderView() {
             <h2 style={{ margin: 0, fontSize: 'clamp(22px, 2.2vw, 30px)', fontWeight: 700 }}>
               Got a tight deadline?
             </h2>
-            <p style={{ margin: '6px 0 0', fontSize: 15, color: 'var(--adb-stone)' }}>
-              Tell us the date & quantity. We will help you catch it.
+            <p style={{ margin: '6px 0 0', fontSize: 15, color: 'rgba(255,255,255,0.86)' }}>
+              Tell us the date &amp; quantity. We will help you catch it.
             </p>
           </div>
           <a
             href={`https://wa.me/${WHATSAPP_NUMBER}`}
             target="_blank"
             rel="noopener"
-            className="adb-btn adb-btn--white adb-btn--full-m"
+            className="adb-btn adb-btn--lime adb-btn--full-m"
           >
             <span>Chat on WhatsApp</span>
             <span className="adb-btn__arrow" aria-hidden="true">→</span>
@@ -776,14 +885,24 @@ function StoriesView() {
           className={`text-display adb-lines ${headIn ? 'is-in' : ''}`}
         >
           <span>Kind words,</span>
-          <span className="adb-serif-i">real boxes.</span>
+          <span className="adb-serif-i" style={{ color: 'var(--joy-coral)' }}>
+            real boxes.
+          </span>
         </h1>
 
         <div className="cur-stories-grid">
           {testimonials.map((t) => (
             <figure key={t.quote} data-reveal-item className="cur-story-card" style={{ margin: 0 }}>
               <blockquote style={{ margin: 0, fontSize: 17, lineHeight: 1.5, color: 'var(--adb-ink)' }}>
-                <span className="adb-serif-i" style={{ fontSize: 28, lineHeight: 1, marginRight: 4 }}>
+                <span
+                  className="adb-serif-i"
+                  style={{
+                    fontSize: 28,
+                    lineHeight: 1,
+                    marginRight: 4,
+                    color: t.tone === 'corporate' ? 'var(--joy-cobalt)' : 'var(--joy-coral)',
+                  }}
+                >
                   “
                 </span>
                 {t.quote}”
@@ -793,13 +912,25 @@ function StoriesView() {
                   marginTop: 24,
                   paddingTop: 14,
                   borderTop: '1px solid var(--adb-line)',
-                  fontSize: 12,
-                  fontWeight: 700,
-                  letterSpacing: '0.14em',
-                  color: 'var(--adb-graphite)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
                 }}
               >
-                {t.label.toUpperCase()}
+                <span
+                  style={{
+                    padding: '4px 9px',
+                    borderRadius: 'var(--adb-radius)',
+                    background:
+                      t.tone === 'corporate' ? 'var(--joy-cobalt-soft)' : 'var(--joy-coral-soft)',
+                    color: t.tone === 'corporate' ? 'var(--joy-cobalt)' : 'var(--joy-coral)',
+                    fontSize: 11.5,
+                    fontWeight: 700,
+                    letterSpacing: '0.1em',
+                  }}
+                >
+                  {t.label.toUpperCase()}
+                </span>
               </figcaption>
             </figure>
           ))}
@@ -822,9 +953,9 @@ function ContactView() {
   const contactRevealRef = useScrollRevealList('contact');
 
   const channels = [
-    { label: 'WHATSAPP', value: '0857 0002 3223', href: `https://wa.me/${WHATSAPP_NUMBER}` },
-    { label: 'INSTAGRAM', value: '@bycurated_', href: 'https://instagram.com/bycurated_' },
-    { label: 'SHOPEE', value: 'by.curated', href: 'https://shopee.co.id/by.curated' },
+    { label: 'WHATSAPP', value: '0857 0002 3223', href: `https://wa.me/${WHATSAPP_NUMBER}`, dot: 'var(--joy-emerald)' },
+    { label: 'INSTAGRAM', value: '@bycurated_', href: 'https://instagram.com/bycurated_', dot: 'var(--joy-coral)' },
+    { label: 'SHOPEE', value: 'by.curated', href: 'https://shopee.co.id/by.curated', dot: 'var(--joy-sun)' },
   ];
 
   return (
@@ -836,7 +967,9 @@ function ContactView() {
           style={{ maxWidth: '18ch' }}
         >
           <span>Let’s make your gift</span>
-          <span className="adb-serif-i">unforgettable.</span>
+          <span className="adb-serif-i" style={{ color: 'var(--joy-cobalt)' }}>
+            unforgettable.
+          </span>
         </h1>
 
         <div className="cur-contact-grid">
@@ -855,7 +988,7 @@ function ContactView() {
                 padding: 12,
                 borderRadius: 'var(--adb-radius)',
                 border: '1px solid var(--adb-line)',
-                background: 'var(--adb-paper)',
+                background: 'var(--joy-sun-soft)',
                 flex: 'none',
               }}
             >
@@ -866,7 +999,7 @@ function ContactView() {
               />
             </div>
             <div style={{ minWidth: 180, flex: '1 1 200px' }}>
-              <h2 style={{ margin: 0, fontSize: 12, fontWeight: 700, letterSpacing: '0.16em', color: 'var(--adb-graphite)' }}>
+              <h2 style={{ margin: 0, fontSize: 12, fontWeight: 700, letterSpacing: '0.16em', color: 'var(--joy-cobalt)' }}>
                 SCAN TO CHAT
               </h2>
               <p style={{ margin: '10px 0 0', fontSize: 22, fontWeight: 700, lineHeight: 1.2 }}>
@@ -879,7 +1012,7 @@ function ContactView() {
                 target="_blank"
                 rel="noopener"
                 className="adb-btn adb-btn--primary"
-                style={{ marginTop: 18 }}
+                style={{ marginTop: 18, backgroundColor: 'var(--joy-cobalt)', color: 'var(--adb-white)' }}
               >
                 <span>Open WhatsApp</span>
                 <span className="adb-btn__arrow" aria-hidden="true">→</span>
@@ -892,8 +1025,9 @@ function ContactView() {
               <li key={c.label} data-reveal-item>
                 <a href={c.href} target="_blank" rel="noopener" className="adb-paths-link">
                   <div>
-                    <div style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: '0.16em', color: 'var(--adb-graphite)' }}>
-                      {c.label}
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 11.5, fontWeight: 700, letterSpacing: '0.16em', color: 'var(--adb-graphite)' }}>
+                      <span style={{ width: 8, height: 8, borderRadius: '50%', background: c.dot }} />
+                      <span>{c.label}</span>
                     </div>
                     <div style={{ marginTop: 4, fontSize: 'clamp(22px, 2.4vw, 32px)', fontWeight: 600, overflowWrap: 'anywhere' }}>
                       {c.value}
@@ -977,13 +1111,15 @@ export function Views(props: ViewsProps) {
           <div className="v5f-top">
             <p className="v5f-claim">
               We make gifting
-              <span className="adb-serif-i">unforgettable.</span>
+              <span className="adb-serif-i" style={{ color: 'var(--joy-sun)' }}>
+                unforgettable.
+              </span>
             </p>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
               <button
                 type="button"
-                className="adb-btn adb-btn--primary adb-btn--full-m"
+                className="adb-btn adb-btn--lime adb-btn--full-m"
                 onClick={onOpenCart}
               >
                 <ShoppingBag size={16} />
@@ -1060,7 +1196,7 @@ export function Views(props: ViewsProps) {
             <div className="v5f-kontakt">
               <h2 className="v5f-col-title">CURATED Studio</h2>
               <p style={{ margin: 0, fontSize: 14.5, color: 'var(--adb-stone)', lineHeight: 1.55 }}>
-                Custom corporate & seasonal gifting. Lead time 7–14 working days after design confirmation.
+                Custom corporate &amp; seasonal gifting. Lead time 7–14 working days after design confirmation.
               </p>
             </div>
           </div>
@@ -1069,7 +1205,7 @@ export function Views(props: ViewsProps) {
             <span style={{ fontWeight: 700, color: 'var(--adb-paper)' }}>
               CURATED — The Art of Gifting
             </span>
-            <span>Corporate & Seasonal Gifting</span>
+            <span>Corporate &amp; Seasonal Gifting</span>
           </div>
         </div>
       </footer>

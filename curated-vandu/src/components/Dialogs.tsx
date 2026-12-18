@@ -1,5 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Check, Minus, Plus, ShoppingBag, Trash2, Truck, X } from 'lucide-react';
+import {
+  ArrowRight,
+  Check,
+  Minus,
+  Plus,
+  ShoppingBag,
+  Sparkles,
+  Trash2,
+  Truck,
+  X,
+} from 'lucide-react';
 import {
   type CourierOption,
   type Product,
@@ -8,6 +18,8 @@ import {
   formatIdr,
   isOutsideDialog,
 } from '../data/catalog';
+import { ProductSlider } from './ProductSlider';
+import { QtyInput } from './QtyInput';
 
 let supportsDisplayTransition: boolean | undefined;
 function canTransitionDisplay(): boolean {
@@ -58,6 +70,7 @@ interface CartItem {
 
 interface ProductDetailDialogProps {
   selected: Product | null;
+  initialSlide?: number;
   onClose: () => void;
   onAddToCart: (p: Product, qty: number, sourceEl?: Element | null, onLand?: () => void) => void;
   onOpenCart: () => void;
@@ -65,6 +78,7 @@ interface ProductDetailDialogProps {
 
 export function ProductDetailDialog({
   selected,
+  initialSlide = 0,
   onClose,
   onAddToCart,
   onOpenCart,
@@ -134,18 +148,16 @@ export function ProductDetailDialog({
             <X size={18} />
           </button>
 
-          <div style={{ position: 'relative', background: 'var(--adb-cream)' }}>
-            <img
-              ref={imgRef}
-              src={activeProduct.img}
-              alt={activeProduct.name}
-              style={{ width: '100%', aspectRatio: '16 / 9', objectFit: 'cover' }}
-            />
-            <span className="cur-prod-badge">
-              <i aria-hidden="true" />
-              {activeProduct.category.toUpperCase()}
-            </span>
-          </div>
+          <ProductSlider
+            imgs={activeProduct.imgs}
+            alt={activeProduct.name}
+            aspect="16 / 9"
+            badgeText={activeProduct.category.toUpperCase()}
+            badgeTone={activeProduct.category}
+            initialIndex={initialSlide}
+            showThumbs
+            imgRef={imgRef}
+          />
 
           <div style={{ padding: 'clamp(20px, 3vw, 32px)' }}>
             <h1
@@ -165,7 +177,7 @@ export function ProductDetailDialog({
                 margin: '10px 0 0',
                 fontSize: 22,
                 fontWeight: 700,
-                color: 'var(--adb-ink)',
+                color: 'var(--joy-cobalt)',
                 fontVariantNumeric: 'tabular-nums',
               }}
             >
@@ -190,21 +202,36 @@ export function ProductDetailDialog({
                       padding: '6px 11px',
                       borderRadius: 'var(--adb-radius)',
                       border: '1px solid var(--adb-line)',
-                      background: 'var(--adb-paper)',
+                      background: 'var(--joy-cobalt-soft)',
                       fontSize: 13.5,
                       fontWeight: 500,
                     }}
                   >
-                    <Check size={14} />
+                    <Check size={14} style={{ color: 'var(--joy-cobalt)' }} />
                     <span>{it}</span>
                   </span>
                 ))}
               </div>
             </div>
 
+            {/* Inline Product Customization Alert */}
+            <div className="cur-custom-alert cur-custom-alert--compact" role="note" aria-label="Customization available">
+              <div className="cur-custom-alert__lead">
+                <span className="cur-custom-alert__icon" aria-hidden="true" style={{ width: 30, height: 30 }}>
+                  <Sparkles size={15} />
+                </span>
+                <div>
+                  <div style={{ fontSize: 13.5, fontWeight: 700 }}>This gift set is customizable</div>
+                  <p style={{ margin: '2px 0 0', fontSize: 12.5, color: 'var(--adb-graphite)', lineHeight: 1.45 }}>
+                    Add your company logo, custom palette, greeting card, or adjust items inside. Confirm custom specs via WhatsApp.
+                  </p>
+                </div>
+              </div>
+            </div>
+
             <div
               style={{
-                marginTop: 24,
+                marginTop: 18,
                 padding: 16,
                 borderRadius: 'var(--adb-radius)',
                 border: '1px solid var(--adb-line)',
@@ -223,9 +250,12 @@ export function ProductDetailDialog({
                 >
                   <Minus size={14} />
                 </button>
-                <span style={{ minWidth: '2ch', textAlign: 'center', fontSize: 14, fontWeight: 700 }}>
-                  {detailQty}
-                </span>
+                <QtyInput
+                  value={detailQty}
+                  min={1}
+                  ariaLabel={`Quantity for ${activeProduct.name}`}
+                  onCommit={setDetailQty}
+                />
                 <button
                   type="button"
                   onClick={() => setDetailQty((q) => q + 1)}
@@ -243,7 +273,13 @@ export function ProductDetailDialog({
                   onClose();
                 }}
                 className="adb-btn adb-btn--primary"
-                style={{ flex: '1 1 220px', fontVariantNumeric: 'tabular-nums' }}
+                style={{
+                  flex: '1 1 220px',
+                  fontVariantNumeric: 'tabular-nums',
+                  backgroundColor: 'var(--joy-cobalt)',
+                  color: 'var(--adb-white)',
+                  cursor: 'pointer',
+                }}
               >
                 <span>Add to Cart · {formatIdr(activeProduct.price * detailQty)}</span>
               </button>
@@ -252,14 +288,14 @@ export function ProductDetailDialog({
             <div style={{ marginTop: 14, display: 'flex', flexWrap: 'wrap', gap: 10 }}>
               <a
                 href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-                  `Halo CURATED, saya mau tanya ${activeProduct.name}`,
+                  `Halo CURATED, saya mau tanya & customisasi ${activeProduct.name}`,
                 )}`}
                 target="_blank"
                 rel="noopener"
                 className="adb-btn adb-btn--secondary"
                 style={{ flex: '1 1 220px' }}
               >
-                <span>Ask About This Set on WhatsApp</span>
+                <span>Ask / Customize on WhatsApp</span>
                 <span className="adb-btn__arrow" aria-hidden="true">→</span>
               </a>
               <button type="button" onClick={onClose} className="adb-btn adb-btn--secondary">
@@ -353,8 +389,8 @@ export function CartDrawer({
                 display: 'grid',
                 placeItems: 'center',
                 borderRadius: 'var(--adb-radius)',
-                background: 'var(--adb-ink)',
-                color: 'var(--adb-lime)',
+                background: 'var(--joy-cobalt)',
+                color: 'var(--joy-sun)',
               }}
             >
               <ShoppingBag size={18} />
@@ -413,7 +449,7 @@ export function CartDrawer({
             >
               <p style={{ margin: 0, fontSize: 18, fontWeight: 700 }}>Your cart is empty.</p>
               <p style={{ margin: '8px 0 0', fontSize: 14, color: 'var(--adb-graphite)' }}>
-                Pick corporate or seasonal gift sets to estimate your total & shipping.
+                Pick corporate or seasonal gift sets to estimate your total &amp; shipping.
               </p>
               <button
                 type="button"
@@ -422,7 +458,7 @@ export function CartDrawer({
                   onBrowseProducts();
                 }}
                 className="adb-btn adb-btn--primary"
-                style={{ marginTop: 20 }}
+                style={{ marginTop: 20, backgroundColor: 'var(--joy-cobalt)', color: 'var(--adb-white)' }}
               >
                 <span>Browse Gift Sets</span>
                 <ArrowRight size={15} />
@@ -476,8 +512,8 @@ export function CartDrawer({
                             placeItems: 'center',
                             borderRadius: 'var(--adb-radius)',
                             border: '1px solid var(--adb-line)',
-                            background: 'var(--adb-paper)',
-                            color: 'var(--adb-graphite)',
+                            background: 'var(--joy-coral-soft)',
+                            color: 'var(--joy-coral)',
                             cursor: 'pointer',
                             flex: 'none',
                           }}
@@ -487,7 +523,7 @@ export function CartDrawer({
                       </div>
 
                       <div style={{ marginTop: 10, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-                        <div className="cur-stepper" style={{ minHeight: 32 }}>
+                        <div className="cur-stepper" style={{ minHeight: 34 }}>
                           <button
                             type="button"
                             onClick={() => onSetItemQty(product.name, qty - 1)}
@@ -496,9 +532,12 @@ export function CartDrawer({
                           >
                             <Minus size={12} />
                           </button>
-                          <span style={{ minWidth: '2ch', textAlign: 'center', fontSize: 12.5, fontWeight: 700 }}>
-                            {qty}
-                          </span>
+                          <QtyInput
+                            value={qty}
+                            min={0}
+                            ariaLabel={`Cart quantity for ${product.name}`}
+                            onCommit={(next) => onSetItemQty(product.name, next)}
+                          />
                           <button
                             type="button"
                             onClick={() => onAddToCart(product, 1)}
@@ -508,7 +547,7 @@ export function CartDrawer({
                             <Plus size={12} />
                           </button>
                         </div>
-                        <div style={{ fontSize: 14.5, fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>
+                        <div style={{ fontSize: 14.5, fontWeight: 700, color: 'var(--joy-cobalt)', fontVariantNumeric: 'tabular-nums' }}>
                           {formatIdr(lineTotal)}
                         </div>
                       </div>
@@ -527,7 +566,7 @@ export function CartDrawer({
                     fontSize: 12,
                     fontWeight: 700,
                     letterSpacing: '0.14em',
-                    color: 'var(--adb-graphite)',
+                    color: 'var(--joy-cobalt)',
                   }}
                 >
                   <Truck size={15} />
@@ -552,9 +591,9 @@ export function CartDrawer({
                           width: '100%',
                           padding: 14,
                           borderRadius: 'var(--adb-radius)',
-                          border: active ? '1px solid var(--adb-ink)' : '1px solid var(--adb-line)',
-                          background: active ? 'var(--adb-ink)' : 'var(--adb-white)',
-                          color: active ? 'var(--adb-paper)' : 'var(--adb-ink)',
+                          border: active ? '1px solid var(--joy-cobalt)' : '1px solid var(--adb-line)',
+                          background: active ? 'var(--joy-cobalt)' : 'var(--adb-white)',
+                          color: active ? 'var(--adb-white)' : 'var(--adb-ink)',
                           textAlign: 'left',
                           cursor: 'pointer',
                           transition: 'background-color 220ms cubic-bezier(0.16, 1, 0.3, 1), border-color 220ms ease, color 220ms ease',
@@ -567,8 +606,8 @@ export function CartDrawer({
                                 width: 8,
                                 height: 8,
                                 borderRadius: '50%',
-                                background: active ? 'var(--adb-lime)' : 'transparent',
-                                border: active ? '1px solid var(--adb-lime)' : '1px solid var(--adb-line-strong)',
+                                background: active ? 'var(--joy-sun)' : 'transparent',
+                                border: active ? '1px solid var(--joy-sun)' : '1px solid var(--adb-line-strong)',
                                 transition: 'background-color 200ms ease, border-color 200ms ease',
                               }}
                             />
@@ -578,11 +617,11 @@ export function CartDrawer({
                                 padding: '2px 7px',
                                 borderRadius: 'var(--adb-radius)',
                                 border: active
-                                  ? '1px solid rgba(244,243,235,0.24)'
+                                  ? '1px solid rgba(255,255,255,0.3)'
                                   : '1px solid var(--adb-line)',
                                 fontSize: 11,
                                 fontWeight: 600,
-                                color: active ? 'var(--adb-stone)' : 'var(--adb-graphite)',
+                                color: active ? 'rgba(255,255,255,0.9)' : 'var(--adb-graphite)',
                               }}
                             >
                               {c.eta}
@@ -593,7 +632,7 @@ export function CartDrawer({
                               marginTop: 4,
                               paddingLeft: 16,
                               fontSize: 12.5,
-                              color: active ? 'var(--adb-stone)' : 'var(--adb-graphite)',
+                              color: active ? 'rgba(255,255,255,0.82)' : 'var(--adb-graphite)',
                             }}
                           >
                             {c.note}
@@ -642,14 +681,14 @@ export function CartDrawer({
               }}
             >
               <span style={{ fontSize: 15, fontWeight: 700 }}>Estimated Total</span>
-              <span style={{ fontSize: 22, fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>
+              <span style={{ fontSize: 22, fontWeight: 700, color: 'var(--joy-cobalt)', fontVariantNumeric: 'tabular-nums' }}>
                 {formatIdr(grandTotal)}
               </span>
             </div>
           </div>
 
           <p style={{ margin: '8px 0 0', fontSize: 11.5, color: 'var(--adb-graphite)' }}>
-            *Placeholder estimate; final quote & custom branding confirmed on WhatsApp.
+            *Placeholder estimate; custom branding &amp; final quote confirmed on WhatsApp.
           </p>
 
           {cartItems.length > 0 ? (
@@ -658,7 +697,12 @@ export function CartDrawer({
               target="_blank"
               rel="noopener"
               className="adb-btn adb-btn--primary"
-              style={{ width: '100%', marginTop: 14 }}
+              style={{
+                width: '100%',
+                marginTop: 14,
+                backgroundColor: 'var(--joy-cobalt)',
+                color: 'var(--adb-white)',
+              }}
             >
               <span>Checkout via WhatsApp</span>
               <span className="adb-btn__arrow" aria-hidden="true">→</span>

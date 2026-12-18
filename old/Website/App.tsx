@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowRight, ArrowLeft, BadgeCheck, HeartHandshake, Truck, Sparkles, Check, Clock, PackageCheck, Search, Sparkle, Star, Gift, ShoppingBag, Plus, Minus, Trash2, X } from "lucide-react";
+import { ArrowRight, ArrowLeft, BadgeCheck, ChevronLeft, ChevronRight, HeartHandshake, Palette, Truck, Sparkles, Check, Clock, PackageCheck, Search, Sparkle, Star, Gift, ShoppingBag, Plus, Minus, Trash2, X } from "lucide-react";
 import logoUrl from "container:///mnt/data/src/assets/b34c2dbd2228de11-img-u7535943988760893949-1.png";
 import summerKitUrl from "container:///mnt/data/src/assets/5af838f048901d79-image_20261208_125015.webp";
 import tumblerMerahUrl from "container:///mnt/data/src/assets/c38e958456bbb482-image_20261208_125021.webp";
@@ -46,58 +46,69 @@ import forestGreenKitUrl from "container:///mnt/data/src/assets/da97aa3cd4db4af7
 import fullBrandMerchKitUrl from "container:///mnt/data/src/assets/ec523b1729471bf5-image_20261209_102153.webp";
 import navyWelcomeKitUrl from "container:///mnt/data/src/assets/aebe04ae39349793-image_20261209_102141.webp";
 import greenWelcomeKitUrl from "container:///mnt/data/src/assets/e2562f2d3076a5b2-image_20261209_102140_2.webp";
+import loungeConferenceSignUrl from "container:///mnt/data/src/assets/5bdacf3c8101c820-image_20261208_151956.webp";
+import greenWelcomeAltUrl from "container:///mnt/data/src/assets/bb8b4f2231ed6403-img-u7536267610489399375-1.jpg";
+import frostedRestroomAltUrl from "container:///mnt/data/src/assets/a2bafe73ea7a28ff-img-u7536267610489399375-2.jpg";
+import navyWelcomeAltUrl from "container:///mnt/data/src/assets/308512ae6b13a97a-img-u7536267610489399375-3.jpg";
+import clearLoungeAltUrl from "container:///mnt/data/src/assets/8b0383f58305f3a8-img-u7536267610489399375-4.jpg";
+import directionalSignageAltUrl from "container:///mnt/data/src/assets/62bc6b6b56dacab1-img-u7536267610489399375-5.jpg";
+import forestGreenAltUrl from "container:///mnt/data/src/assets/17c2069e283f6d84-img-u7536267610489399375-6.jpg";
+import fullBrandMerchAltUrl from "container:///mnt/data/src/assets/ee67960cf123841f-img-u7536267610489399375-7.jpg";
+import villaNumberAltUrl from "container:///mnt/data/src/assets/bfe9bb8e52651aa8-img-u7536267610489399375-8.jpg";
+import roomSignageAltUrl from "container:///mnt/data/src/assets/6b88338001ba4615-img-u7536267610489399375-9.jpg";
+import tulleGiftBoxAltUrl from "container:///mnt/data/src/assets/38df1516b87d4383-img-u7536267610489399375-10.jpg";
 
 type Category = "corporate" | "seasonal";
 type FilterCat = "all" | Category;
-type Product = { name: string; desc: string; img: string; category: Category; items: string[]; price: number };
+type Product = { name: string; desc: string; img: string; imgs: string[]; category: Category; items: string[]; price: number };
 type CourierOption = { id: string; name: string; eta: string; fee: number; note: string };
 
 // Placeholder IDR prices per gift set — update amounts here when final pricing is ready.
 const rawProducts: Product[] = [
-  { name: "Custom Set — Totebag, Tumbler, Mug, Notebook & T-Shirt", desc: "One complete custom set with a free design. No minimum order.", img: customSetUrl, category: "corporate", items: ["Totebag", "Tumbler", "Mug", "Notebook", "T-Shirt"], price: 425000 },
-  { name: "Navy Premium Hamper", desc: "Navy premium box with wine, chocolates, jam, notebook, pen, biscuits & a little plant.", img: navyHamperUrl, category: "corporate", items: ["Premium box", "Chocolates", "Jam", "Notebook & pen", "Biscuits"], price: 680000 },
-  { name: "Coffee 4 Pack", desc: "Four coffee blends for morning to evening, in one CURATED set.", img: coffeeFourPackUrl, category: "corporate", items: ["Morning Blend", "Night Owl Blend", "Early Rise Blend", "Evening Blend"], price: 295000 },
-  { name: "Coffee Brewing Kit", desc: "A complete brew set: kettle, dripper, grinder, server & coffee tools in a black box.", img: coffeeBrewingKitUrl, category: "corporate", items: ["Kettle", "Dripper", "Grinder", "Server", "Coffee tools"], price: 790000 },
-  { name: "Red Tumbler", desc: "Red tumbler with a CURATED emboss on the lid.", img: tumblerMerahUrl, category: "corporate", items: ["Red tumbler", "Gift box"], price: 195000 },
-  { name: "Golf Bottle Set", desc: "Two aluminium bottles for a golf-themed gift.", img: botolGolfUrl, category: "corporate", items: ["Aluminium bottle × 2", "Gift box"], price: 320000 },
-  { name: "Facility Bootcamp Set", desc: "Notebook, pen, wristband & umbrella in one bootcamp pack.", img: bootcampSetUrl, category: "corporate", items: ["Notebook", "Pen", "Wristband", "Umbrella"], price: 345000 },
-  { name: "Set of 3 Tumblers", desc: "Three tumblers with colors and illustrations that complete each other.", img: setTigaTumblerUrl, category: "corporate", items: ["Tumbler × 3", "Gift box"], price: 495000 },
-  { name: "Functional Nutrition Bottle", desc: "Black-and-white bottle with bold, clean line graphics.", img: functionalNutritionUrl, category: "corporate", items: ["Bottle", "Gift box"], price: 185000 },
-  { name: "Explore Bottle", desc: "Two nature-motif bottles — leaves and map contours.", img: botolExploreUrl, category: "corporate", items: ["Bottle × 2", "Gift box"], price: 310000 },
-  { name: "CURATED Creative Kit", desc: "Tote, tumbler, notebook, mug, pen, bottle & keychain.", img: nexoraKitUrl, category: "corporate", items: ["Tote", "Tumbler", "Notebook", "Mug", "Pen", "Bottle", "Keychain"], price: 540000 },
-  { name: "CURATED Navy Kit", desc: "Navy tote, bottle, phone stand, notebook & pen in one set.", img: kvbKitUrl, category: "corporate", items: ["Navy tote", "Bottle", "Phone stand", "Notebook", "Pen"], price: 465000 },
-  { name: "Navy + Orange Set", desc: "Tote, tumbler, mug, notebook, bottle, pen & keychain.", img: navyOrangeSetUrl, category: "corporate", items: ["Tote", "Tumbler", "Mug", "Notebook", "Bottle", "Pen", "Keychain"], price: 525000 },
-  { name: "Red Christmas Tumbler", desc: "Red tumbler with Merry Christmas graphics and reindeer antlers, in a white box with a red-green ribbon & Christmas tag.", img: tumblerChristmasMerahUrl, category: "seasonal", items: ["Red tumbler", "White box", "Ribbon", "Christmas tag"], price: 215000 },
-  { name: "White Christmas Tumbler", desc: "White tumbler with a snowman graphic, in a white box with a red-green ribbon & Merry Christmas tag.", img: tumblerChristmasPutihUrl, category: "seasonal", items: ["White tumbler", "White box", "Ribbon", "Christmas tag"], price: 215000 },
-  { name: "Tea Set Hamper", desc: "A complete tea set: two ceramic mugs, bamboo board, oven mitt, teas, jam & shortbread in a sage-ribbon kraft box.", img: teaSetUrl, category: "seasonal", items: ["Ceramic mug × 2", "Bamboo board", "Oven mitt", "Teas", "Jam", "Shortbread"], price: 585000 },
-  { name: "Eid Dinnerware Hamper", desc: "Wooden box with dinnerware: two floral plates, carafe, four glasses, cream-brown ribbon & Eid Mubarak tag.", img: eidDinnerwareUrl, category: "seasonal", items: ["Floral plate × 2", "Carafe", "Glass × 4", "Ribbon", "Eid tag"], price: 720000 },
-  { name: "Gold Eid Hamper", desc: "A tall gold basket with glass jars, plates, white orchids & treats — a grand Eid gift.", img: goldEidUrl, category: "seasonal", items: ["Glass jars", "Plates", "Orchids", "Treats"], price: 850000 },
-  { name: "Gingham Brownie Hamper", desc: "Red-white gingham bag with brownies, black ribbon & festive tag.", img: ginghamBrownieUrl, category: "seasonal", items: ["Brownies", "Gingham bag", "Ribbon", "Tag"], price: 275000 },
-  { name: "Hampers Series Set", desc: "One white hamper series with red ribbons: burnt cheesecake, brownies & assorted cakes in clear-window packaging.", img: hampersSeriesUrl, category: "seasonal", items: ["Burnt cheesecake", "Brownies", "Assorted cakes"], price: 480000 },
-  { name: "Chocolate Gift Boxes", desc: "Four sage & cream chocolate boxes with green ribbons and CURATED tags.", img: chocolateBoxesUrl, category: "seasonal", items: ["Chocolate box × 4", "Ribbon", "CURATED tag"], price: 360000 },
-  { name: "Summer Cooling Kit", desc: "Bottle, towel, hat, fan & pouch — one summer set, ready to go.", img: summerKitUrl, category: "seasonal", items: ["Bottle", "Towel", "Hat", "Fan", "Pouch"], price: 390000 },
-  { name: "Wall Sign — You Are Exactly Where You Need To Be", desc: "A bold framed wall sign with a warm message for an office, studio, or event wall.", img: wallSignUrl, category: "corporate", items: ["Wall sign", "Frame"], price: 350000 },
-  { name: "Hotel Key Tag", desc: "A room key tag with a wooden tag, acrylic front, and metal ring — easy to spot and easy to brand.", img: hotelKeyTagUrl, category: "corporate", items: ["Key tag", "Metal ring"], price: 115000 },
-  { name: "Trophy Collection", desc: "A set of crystal and gold trophies in different shapes for awards, competitions, and milestones.", img: trophyCollectionUrl, category: "corporate", items: ["Crystal trophy", "Gold trophy", "Star trophy"], price: 650000 },
-  { name: "Star Trophy", desc: "A clear acrylic trophy with a gold star and wing detail, on a black base.", img: starTrophyUrl, category: "corporate", items: ["Acrylic trophy", "Black base"], price: 325000 },
-  { name: "QR Social Media Stand", desc: "Acrylic QR stands on wooden bases — black, frosted, and white — for counters and reception desks.", img: qrStandUrl, category: "corporate", items: ["Acrylic stand", "QR panel", "Wooden base"], price: 245000 },
-  { name: "Excellence Award", desc: "A curved acrylic award with a gold star on a black base — a clean stage-ready piece.", img: excellenceAwardUrl, category: "corporate", items: ["Acrylic award", "Black base"], price: 340000 },
-  { name: "Travel Kit", desc: "A complete travel set: tote, bottle, wallet, neck pillow, sleep mask, and luggage tag.", img: travelKitUrl, category: "corporate", items: ["Tote", "Bottle", "Wallet", "Neck pillow", "Sleep mask", "Luggage tag"], price: 485000 },
-  { name: "Custom Keychains", desc: "A mixed set of custom keychains — letters, shapes, charms, and mini tags in one playful collection.", img: customKeychainsUrl, category: "corporate", items: ["Keychain", "Charm", "Mini tag"], price: 145000 },
-  { name: "Flower Keychain Set", desc: "Blue cord keychains with a flower charm, a round tag, and a long rectangular tag.", img: flowerKeychainUrl, category: "corporate", items: ["Cord keychain", "Flower charm", "Round tag", "Rectangular tag"], price: 135000 },
-  { name: "Charm Keychain Set", desc: "A lanyard set with a soft letter charm, a solid blue tag, and a clear tag.", img: charmKeychainUrl, category: "corporate", items: ["Letter charm", "Blue tag", "Clear tag", "Lanyard"], price: 155000 },
-  { name: "Pastel Square Keychains", desc: "Soft pastel square keychains with a rounded mark — a cheerful everyday carry.", img: pastelKeychainsUrl, category: "corporate", items: ["Square keychain", "Metal ring"], price: 120000 },
-  { name: "Woven Key Tag", desc: "A blue woven key tag with bold yellow lettering and a brass ring — made to hang on a tote.", img: wovenKeyTagUrl, category: "corporate", items: ["Woven tag", "Brass ring"], price: 95000 },
-  { name: "Carabiner Keychain Set", desc: "A blue carabiner set with a clear long tag and an orange squiggle charm.", img: carabinerKeychainUrl, category: "corporate", items: ["Carabiner", "Clear tag", "Orange charm"], price: 140000 },
-  { name: "Directional Signage Set - Restaurant", desc: "Wayfinding signage set for reception, dining, restrooms, kitchen, rooftop, private room and parking.", img: directionalSignageUrl, category: "corporate", items: ["Signage", "Wayfinding", "Custom"], price: 620000 },
-  { name: "Room Signage Trio", desc: "Color-coded room signs for store room, time office and first aid center.", img: roomSignageTrioUrl, category: "corporate", items: ["Signage", "Room Sign", "Custom"], price: 290000 },
-  { name: "Villa Number Signage Wall", desc: "Backlit villa and house number signage in black and gold.", img: villaNumberSignageUrl, category: "corporate", items: ["Signage", "Number", "Backlit"], price: 490000 },
-  { name: "Frosted Restroom Sign", desc: "Frosted acrylic restroom sign with braille and standoff mount.", img: frostedRestroomSignUrl, category: "corporate", items: ["Signage", "Acrylic", "Braille"], price: 185000 },
-  { name: "Clear Acrylic Lounge Sign", desc: "Clear acrylic lounge sign with 3D letters and braille.", img: clearLoungeSignUrl, category: "corporate", items: ["Signage", "Acrylic", "3D Letter"], price: 225000 },
-  { name: "Forest Green Corporate Kit", desc: "Bottle, tote, cap, notebook, pen, card holder and glass in deep green.", img: forestGreenKitUrl, category: "corporate", items: ["Bottle", "Tote", "Cap"], price: 560000 },
-  { name: "Full Brand Merch Kit", desc: "Cap, hoodie, tote, tumbler, tag, polo, lanyard, bottle and notebook set.", img: fullBrandMerchKitUrl, category: "corporate", items: ["Apparel", "Merch", "Full Set"], price: 780000 },
-  { name: "Navy Corporate Welcome Kit", desc: "Tote, notebook, bottle, pen, card and apparel set in navy and white.", img: navyWelcomeKitUrl, category: "corporate", items: ["Tote", "Notebook", "Bottle"], price: 530000 },
-  { name: "Green Welcome Kit", desc: "Tote, bottle, hoodie, socks and card in deep green.", img: greenWelcomeKitUrl, category: "corporate", items: ["Tote", "Hoodie", "Bottle"], price: 590000 },
+  { name: "Custom Set — Totebag, Tumbler, Mug, Notebook & T-Shirt", desc: "One complete custom set with a free design. No minimum order.", img: customSetUrl, imgs: [customSetUrl, nexoraKitUrl, fullBrandMerchKitUrl], category: "corporate", items: ["Totebag", "Tumbler", "Mug", "Notebook", "T-Shirt"], price: 425000 },
+  { name: "Navy Premium Hamper", desc: "Navy premium box with wine, chocolates, jam, notebook, pen, biscuits & a little plant.", img: navyHamperUrl, imgs: [navyHamperUrl, navyWelcomeKitUrl, tulleGiftBoxAltUrl], category: "corporate", items: ["Premium box", "Chocolates", "Jam", "Notebook & pen", "Biscuits"], price: 680000 },
+  { name: "Coffee 4 Pack", desc: "Four coffee blends for morning to evening, in one CURATED set.", img: coffeeFourPackUrl, imgs: [coffeeFourPackUrl, coffeeBrewingKitUrl, teaSetUrl], category: "corporate", items: ["Morning Blend", "Night Owl Blend", "Early Rise Blend", "Evening Blend"], price: 295000 },
+  { name: "Coffee Brewing Kit", desc: "A complete brew set: kettle, dripper, grinder, server & coffee tools in a black box.", img: coffeeBrewingKitUrl, imgs: [coffeeBrewingKitUrl, coffeeFourPackUrl, forestGreenKitUrl], category: "corporate", items: ["Kettle", "Dripper", "Grinder", "Server", "Coffee tools"], price: 790000 },
+  { name: "Red Tumbler", desc: "Red tumbler with a CURATED emboss on the lid.", img: tumblerMerahUrl, imgs: [tumblerMerahUrl, setTigaTumblerUrl, tumblerChristmasMerahUrl], category: "corporate", items: ["Red tumbler", "Gift box"], price: 195000 },
+  { name: "Golf Bottle Set", desc: "Two aluminium bottles for a golf-themed gift.", img: botolGolfUrl, imgs: [botolGolfUrl, botolExploreUrl, functionalNutritionUrl], category: "corporate", items: ["Aluminium bottle × 2", "Gift box"], price: 320000 },
+  { name: "Facility Bootcamp Set", desc: "Notebook, pen, wristband & umbrella in one bootcamp pack.", img: bootcampSetUrl, imgs: [bootcampSetUrl, kvbKitUrl, navyOrangeSetUrl], category: "corporate", items: ["Notebook", "Pen", "Wristband", "Umbrella"], price: 345000 },
+  { name: "Set of 3 Tumblers", desc: "Three tumblers with colors and illustrations that complete each other.", img: setTigaTumblerUrl, imgs: [setTigaTumblerUrl, tumblerMerahUrl, functionalNutritionUrl], category: "corporate", items: ["Tumbler × 3", "Gift box"], price: 495000 },
+  { name: "Functional Nutrition Bottle", desc: "Black-and-white bottle with bold, clean line graphics.", img: functionalNutritionUrl, imgs: [functionalNutritionUrl, botolExploreUrl, botolGolfUrl], category: "corporate", items: ["Bottle", "Gift box"], price: 185000 },
+  { name: "Explore Bottle", desc: "Two nature-motif bottles — leaves and map contours.", img: botolExploreUrl, imgs: [botolExploreUrl, botolGolfUrl, functionalNutritionUrl], category: "corporate", items: ["Bottle × 2", "Gift box"], price: 310000 },
+  { name: "CURATED Creative Kit", desc: "Tote, tumbler, notebook, mug, pen, bottle & keychain.", img: nexoraKitUrl, imgs: [nexoraKitUrl, customSetUrl, navyOrangeSetUrl], category: "corporate", items: ["Tote", "Tumbler", "Notebook", "Mug", "Pen", "Bottle", "Keychain"], price: 540000 },
+  { name: "CURATED Navy Kit", desc: "Navy tote, bottle, phone stand, notebook & pen in one set.", img: kvbKitUrl, imgs: [kvbKitUrl, navyWelcomeKitUrl, navyOrangeSetUrl], category: "corporate", items: ["Navy tote", "Bottle", "Phone stand", "Notebook", "Pen"], price: 465000 },
+  { name: "Navy + Orange Set", desc: "Tote, tumbler, mug, notebook, bottle, pen & keychain.", img: navyOrangeSetUrl, imgs: [navyOrangeSetUrl, nexoraKitUrl, kvbKitUrl], category: "corporate", items: ["Tote", "Tumbler", "Mug", "Notebook", "Bottle", "Pen", "Keychain"], price: 525000 },
+  { name: "Red Christmas Tumbler", desc: "Red tumbler with Merry Christmas graphics and reindeer antlers, in a white box with a red-green ribbon & Christmas tag.", img: tumblerChristmasMerahUrl, imgs: [tumblerChristmasMerahUrl, tumblerChristmasPutihUrl, hampersSeriesUrl], category: "seasonal", items: ["Red tumbler", "White box", "Ribbon", "Christmas tag"], price: 215000 },
+  { name: "White Christmas Tumbler", desc: "White tumbler with a snowman graphic, in a white box with a red-green ribbon & Merry Christmas tag.", img: tumblerChristmasPutihUrl, imgs: [tumblerChristmasPutihUrl, tumblerChristmasMerahUrl, hampersSeriesUrl], category: "seasonal", items: ["White tumbler", "White box", "Ribbon", "Christmas tag"], price: 215000 },
+  { name: "Tea Set Hamper", desc: "A complete tea set: two ceramic mugs, bamboo board, oven mitt, teas, jam & shortbread in a sage-ribbon kraft box.", img: teaSetUrl, imgs: [teaSetUrl, chocolateBoxesUrl, tulleGiftBoxAltUrl], category: "seasonal", items: ["Ceramic mug × 2", "Bamboo board", "Oven mitt", "Teas", "Jam", "Shortbread"], price: 585000 },
+  { name: "Eid Dinnerware Hamper", desc: "Wooden box with dinnerware: two floral plates, carafe, four glasses, cream-brown ribbon & Eid Mubarak tag.", img: eidDinnerwareUrl, imgs: [eidDinnerwareUrl, goldEidUrl, teaSetUrl], category: "seasonal", items: ["Floral plate × 2", "Carafe", "Glass × 4", "Ribbon", "Eid tag"], price: 720000 },
+  { name: "Gold Eid Hamper", desc: "A tall gold basket with glass jars, plates, white orchids & treats — a grand Eid gift.", img: goldEidUrl, imgs: [goldEidUrl, eidDinnerwareUrl, tulleGiftBoxAltUrl], category: "seasonal", items: ["Glass jars", "Plates", "Orchids", "Treats"], price: 850000 },
+  { name: "Gingham Brownie Hamper", desc: "Red-white gingham bag with brownies, black ribbon & festive tag.", img: ginghamBrownieUrl, imgs: [ginghamBrownieUrl, hampersSeriesUrl, chocolateBoxesUrl], category: "seasonal", items: ["Brownies", "Gingham bag", "Ribbon", "Tag"], price: 275000 },
+  { name: "Hampers Series Set", desc: "One white hamper series with red ribbons: burnt cheesecake, brownies & assorted cakes in clear-window packaging.", img: hampersSeriesUrl, imgs: [hampersSeriesUrl, tulleGiftBoxAltUrl, ginghamBrownieUrl], category: "seasonal", items: ["Burnt cheesecake", "Brownies", "Assorted cakes"], price: 480000 },
+  { name: "Chocolate Gift Boxes", desc: "Four sage & cream chocolate boxes with green ribbons and CURATED tags.", img: chocolateBoxesUrl, imgs: [chocolateBoxesUrl, teaSetUrl, tulleGiftBoxAltUrl], category: "seasonal", items: ["Chocolate box × 4", "Ribbon", "CURATED tag"], price: 360000 },
+  { name: "Summer Cooling Kit", desc: "Bottle, towel, hat, fan & pouch — one summer set, ready to go.", img: summerKitUrl, imgs: [summerKitUrl, travelKitUrl, customSetUrl], category: "seasonal", items: ["Bottle", "Towel", "Hat", "Fan", "Pouch"], price: 390000 },
+  { name: "Wall Sign — You Are Exactly Where You Need To Be", desc: "A bold framed wall sign with a warm message for an office, studio, or event wall.", img: wallSignUrl, imgs: [wallSignUrl, loungeConferenceSignUrl, directionalSignageUrl], category: "corporate", items: ["Wall sign", "Frame"], price: 350000 },
+  { name: "Hotel Key Tag", desc: "A room key tag with a wooden tag, acrylic front, and metal ring — easy to spot and easy to brand.", img: hotelKeyTagUrl, imgs: [hotelKeyTagUrl, wovenKeyTagUrl, customKeychainsUrl], category: "corporate", items: ["Key tag", "Metal ring"], price: 115000 },
+  { name: "Trophy Collection", desc: "A set of crystal and gold trophies in different shapes for awards, competitions, and milestones.", img: trophyCollectionUrl, imgs: [trophyCollectionUrl, starTrophyUrl, excellenceAwardUrl], category: "corporate", items: ["Crystal trophy", "Gold trophy", "Star trophy"], price: 650000 },
+  { name: "Star Trophy", desc: "A clear acrylic trophy with a gold star and wing detail, on a black base.", img: starTrophyUrl, imgs: [starTrophyUrl, excellenceAwardUrl, trophyCollectionUrl], category: "corporate", items: ["Acrylic trophy", "Black base"], price: 325000 },
+  { name: "QR Social Media Stand", desc: "Acrylic QR stands on wooden bases — black, frosted, and white — for counters and reception desks.", img: qrStandUrl, imgs: [qrStandUrl, frostedRestroomSignUrl, clearLoungeSignUrl], category: "corporate", items: ["Acrylic stand", "QR panel", "Wooden base"], price: 245000 },
+  { name: "Excellence Award", desc: "A curved acrylic award with a gold star on a black base — a clean stage-ready piece.", img: excellenceAwardUrl, imgs: [excellenceAwardUrl, starTrophyUrl, trophyCollectionUrl], category: "corporate", items: ["Acrylic award", "Black base"], price: 340000 },
+  { name: "Travel Kit", desc: "A complete travel set: tote, bottle, wallet, neck pillow, sleep mask, and luggage tag.", img: travelKitUrl, imgs: [travelKitUrl, summerKitUrl, customSetUrl], category: "corporate", items: ["Tote", "Bottle", "Wallet", "Neck pillow", "Sleep mask", "Luggage tag"], price: 485000 },
+  { name: "Custom Keychains", desc: "A mixed set of custom keychains — letters, shapes, charms, and mini tags in one playful collection.", img: customKeychainsUrl, imgs: [customKeychainsUrl, flowerKeychainUrl, charmKeychainUrl], category: "corporate", items: ["Keychain", "Charm", "Mini tag"], price: 145000 },
+  { name: "Flower Keychain Set", desc: "Blue cord keychains with a flower charm, a round tag, and a long rectangular tag.", img: flowerKeychainUrl, imgs: [flowerKeychainUrl, carabinerKeychainUrl, customKeychainsUrl], category: "corporate", items: ["Cord keychain", "Flower charm", "Round tag", "Rectangular tag"], price: 135000 },
+  { name: "Charm Keychain Set", desc: "A lanyard set with a soft letter charm, a solid blue tag, and a clear tag.", img: charmKeychainUrl, imgs: [charmKeychainUrl, pastelKeychainsUrl, customKeychainsUrl], category: "corporate", items: ["Letter charm", "Blue tag", "Clear tag", "Lanyard"], price: 155000 },
+  { name: "Pastel Square Keychains", desc: "Soft pastel square keychains with a rounded mark — a cheerful everyday carry.", img: pastelKeychainsUrl, imgs: [pastelKeychainsUrl, charmKeychainUrl, flowerKeychainUrl], category: "corporate", items: ["Square keychain", "Metal ring"], price: 120000 },
+  { name: "Woven Key Tag", desc: "A blue woven key tag with bold yellow lettering and a brass ring — made to hang on a tote.", img: wovenKeyTagUrl, imgs: [wovenKeyTagUrl, hotelKeyTagUrl, carabinerKeychainUrl], category: "corporate", items: ["Woven tag", "Brass ring"], price: 95000 },
+  { name: "Carabiner Keychain Set", desc: "A blue carabiner set with a clear long tag and an orange squiggle charm.", img: carabinerKeychainUrl, imgs: [carabinerKeychainUrl, flowerKeychainUrl, wovenKeyTagUrl], category: "corporate", items: ["Carabiner", "Clear tag", "Orange charm"], price: 140000 },
+  { name: "Directional Signage Set - Restaurant", desc: "Wayfinding signage set for reception, dining, restrooms, kitchen, rooftop, private room and parking.", img: directionalSignageUrl, imgs: [directionalSignageUrl, directionalSignageAltUrl, loungeConferenceSignUrl], category: "corporate", items: ["Signage", "Wayfinding", "Custom"], price: 620000 },
+  { name: "Room Signage Trio", desc: "Color-coded room signs for store room, time office and first aid center.", img: roomSignageTrioUrl, imgs: [roomSignageTrioUrl, roomSignageAltUrl, loungeConferenceSignUrl], category: "corporate", items: ["Signage", "Room Sign", "Custom"], price: 290000 },
+  { name: "Villa Number Signage Wall", desc: "Backlit villa and house number signage in black and gold.", img: villaNumberSignageUrl, imgs: [villaNumberSignageUrl, villaNumberAltUrl, directionalSignageUrl], category: "corporate", items: ["Signage", "Number", "Backlit"], price: 490000 },
+  { name: "Frosted Restroom Sign", desc: "Frosted acrylic restroom sign with braille and standoff mount.", img: frostedRestroomSignUrl, imgs: [frostedRestroomSignUrl, frostedRestroomAltUrl, clearLoungeSignUrl], category: "corporate", items: ["Signage", "Acrylic", "Braille"], price: 185000 },
+  { name: "Clear Acrylic Lounge Sign", desc: "Clear acrylic lounge sign with 3D letters and braille.", img: clearLoungeSignUrl, imgs: [clearLoungeSignUrl, clearLoungeAltUrl, loungeConferenceSignUrl], category: "corporate", items: ["Signage", "Acrylic", "3D Letter"], price: 225000 },
+  { name: "Forest Green Corporate Kit", desc: "Bottle, tote, cap, notebook, pen, card holder and glass in deep green.", img: forestGreenKitUrl, imgs: [forestGreenKitUrl, forestGreenAltUrl, greenWelcomeKitUrl], category: "corporate", items: ["Bottle", "Tote", "Cap"], price: 560000 },
+  { name: "Full Brand Merch Kit", desc: "Cap, hoodie, tote, tumbler, tag, polo, lanyard, bottle and notebook set.", img: fullBrandMerchKitUrl, imgs: [fullBrandMerchKitUrl, fullBrandMerchAltUrl, navyWelcomeKitUrl], category: "corporate", items: ["Apparel", "Merch", "Full Set"], price: 780000 },
+  { name: "Navy Corporate Welcome Kit", desc: "Tote, notebook, bottle, pen, card and apparel set in navy and white.", img: navyWelcomeKitUrl, imgs: [navyWelcomeKitUrl, navyWelcomeAltUrl, kvbKitUrl], category: "corporate", items: ["Tote", "Notebook", "Bottle"], price: 530000 },
+  { name: "Green Welcome Kit", desc: "Tote, bottle, hoodie, socks and card in deep green.", img: greenWelcomeKitUrl, imgs: [greenWelcomeKitUrl, greenWelcomeAltUrl, forestGreenKitUrl], category: "corporate", items: ["Tote", "Hoodie", "Bottle"], price: 590000 },
 ];
 
 const couriers: CourierOption[] = [
@@ -275,12 +286,184 @@ function QtyInput({
   );
 }
 
+function OldProductSlider({
+  imgs,
+  alt,
+  initialSlide = 0,
+  aspectClass = "aspect-[4/3]",
+  showThumbs = false,
+  eager = false,
+  imageRef,
+  onImageClick,
+  badge,
+}: {
+  imgs: string[];
+  alt: string;
+  initialSlide?: number;
+  aspectClass?: string;
+  showThumbs?: boolean;
+  eager?: boolean;
+  imageRef?: React.RefObject<HTMLImageElement>;
+  onImageClick?: (idx: number) => void;
+  badge?: React.ReactNode;
+}) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const lockUntilRef = useRef(0);
+  const [active, setActive] = useState(initialSlide);
+
+  useEffect(() => {
+    const idx = Math.max(0, Math.min(imgs.length - 1, initialSlide));
+    setActive(idx);
+    const track = trackRef.current;
+    if (!track) return;
+    lockUntilRef.current = performance.now() + 120;
+    track.scrollTo({ left: idx * track.clientWidth, behavior: "auto" });
+  }, [initialSlide, imgs]);
+
+  const goTo = (idx: number) => {
+    if (!imgs.length) return;
+    const clamped = ((idx % imgs.length) + imgs.length) % imgs.length;
+    lockUntilRef.current = performance.now() + 450;
+    setActive(clamped);
+    const track = trackRef.current;
+    if (track) track.scrollTo({ left: clamped * track.clientWidth, behavior: "smooth" });
+  };
+
+  const handleScroll = () => {
+    if (performance.now() < lockUntilRef.current) return;
+    const track = trackRef.current;
+    if (!track || track.clientWidth <= 0) return;
+    const idx = Math.round(track.scrollLeft / track.clientWidth);
+    if (idx !== active && idx >= 0 && idx < imgs.length) setActive(idx);
+  };
+
+  return (
+    <div>
+      <div className="group/slider relative overflow-hidden bg-[var(--paper)]">
+        <div
+          ref={trackRef}
+          className="old-slider-track"
+          onScroll={handleScroll}
+          tabIndex={0}
+          role="region"
+          aria-roledescription="carousel"
+          aria-label={`${alt} photos`}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowLeft") {
+              e.preventDefault();
+              goTo(active - 1);
+            } else if (e.key === "ArrowRight") {
+              e.preventDefault();
+              goTo(active + 1);
+            }
+          }}
+        >
+          {imgs.map((src, idx) => (
+            <div key={`${src}-${idx}`} className="old-slider-slide">
+              {onImageClick ? (
+                <button
+                  type="button"
+                  onClick={() => onImageClick(idx)}
+                  className="block w-full cursor-pointer text-left"
+                  aria-label={`View details — ${alt} (photo ${idx + 1} of ${imgs.length})`}
+                >
+                  <img
+                    ref={idx === active ? imageRef : undefined}
+                    src={src}
+                    alt={idx === 0 ? alt : `${alt} — photo ${idx + 1}`}
+                    className={`card-thumb w-full object-cover ${aspectClass}`}
+                    loading={eager || idx === 0 ? "eager" : "lazy"}
+                    draggable={false}
+                  />
+                </button>
+              ) : (
+                <img
+                  ref={idx === active ? imageRef : undefined}
+                  src={src}
+                  alt={idx === 0 ? alt : `${alt} — photo ${idx + 1}`}
+                  className={`w-full object-cover ${aspectClass}`}
+                  loading={eager || idx === 0 ? "eager" : "lazy"}
+                  draggable={false}
+                />
+              )}
+            </div>
+          ))}
+        </div>
+
+        {badge}
+
+        {imgs.length > 1 && (
+          <>
+            <span className={`pointer-events-none absolute z-10 rounded-full border border-black bg-black/85 px-2 py-0.5 text-[10px] font-black text-white tabular-nums ${showThumbs ? "right-16 top-4" : "right-2 top-2 sm:right-3 sm:top-3"}`}>
+              {active + 1}/{imgs.length}
+            </span>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                goTo(active - 1);
+              }}
+              aria-label={`Previous photo of ${alt}`}
+              className="neo-btn absolute left-2 top-1/2 flex h-7 w-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-2 border-black bg-white/95 text-black shadow-[2px_2px_0_#000] transition sm:left-2.5 sm:h-8 sm:w-8"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                goTo(active + 1);
+              }}
+              aria-label={`Next photo of ${alt}`}
+              className="neo-btn absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-2 border-black bg-white/95 text-black shadow-[2px_2px_0_#000] transition sm:right-2.5 sm:h-8 sm:w-8"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+            <div className="absolute bottom-2 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full border border-black/25 bg-black/55 px-2 py-1 backdrop-blur-sm">
+              {imgs.map((_, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    goTo(idx);
+                  }}
+                  aria-label={`Photo ${idx + 1} of ${imgs.length}`}
+                  className={`h-2 cursor-pointer rounded-full transition-all ${idx === active ? "w-5 bg-[var(--sun)]" : "w-2 bg-white/65 hover:bg-white"}`}
+                />
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+
+      {showThumbs && imgs.length > 1 && (
+        <div className="flex flex-wrap gap-2 border-t-2 border-black bg-[var(--paper)] px-4 py-2.5 sm:px-7">
+          {imgs.map((src, idx) => (
+            <button
+              key={`thumb-${src}-${idx}`}
+              type="button"
+              onClick={() => goTo(idx)}
+              aria-label={`Show photo ${idx + 1}`}
+              aria-current={idx === active ? "true" : undefined}
+              className={`h-14 w-16 cursor-pointer overflow-hidden rounded-xl border-2 transition ${idx === active ? "border-black shadow-[2px_2px_0_#000] ring-2 ring-[var(--blue)]" : "border-black/25 opacity-75 hover:opacity-100"}`}
+            >
+              <img src={src} alt="" className="h-full w-full object-cover" />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function App() {
   const [page, setPage] = useState<PageId>("landing");
   const [category, setCategory] = useState<FilterCat>("all");
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState<string | null>(null);
   const [selected, setSelected] = useState<Product | null>(null);
+  const [selectedSlide, setSelectedSlide] = useState(0);
   const [detailQty, setDetailQty] = useState(1);
   const [cart, setCart] = useState<Record<string, number>>(loadStoredCart);
   const [courierId, setCourierId] = useState<string>(loadStoredCourierId);
@@ -927,6 +1110,15 @@ export default function App() {
                 <p className="text-[11px] font-black tracking-[0.28em] text-[var(--blue)]">PRODUCTS</p>
                 <h1 className="mt-3 font-display text-[clamp(2.4rem,6vw,4.2rem)] font-extrabold leading-[1.05]">Curated sets.</h1>
                 <p className="mt-4 max-w-[640px] leading-relaxed text-black/70">Every set is curated, personal, and worth sharing. Contents can be adjusted to your budget, theme, and company needs.</p>
+                <div role="note" style={{ background: "rgba(255, 216, 77, 0.30)" }} className="mt-5 flex flex-wrap items-center gap-3 rounded-[20px] border-2 border-black p-3.5 shadow-[4px_4px_0_#000]">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-black bg-[var(--coral)] text-white shadow-[2px_2px_0_#000]">
+                    <Palette className="h-5 w-5" />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-black">All sets are customizable</p>
+                    <p className="text-[13px] leading-snug text-black/75">Logo, brand colors, box contents, and personal greeting cards can be tailored to your event theme and budget — free design mockup with no minimum order.</p>
+                  </div>
+                </div>
                 <div className="mt-6 flex flex-wrap items-center gap-2 lg:hidden">
                   <span className="text-xs font-black text-black/50">{filtered.length} SETS</span>
                   {query && <span className="rounded-full bg-[var(--sun)] px-3 py-1 text-xs font-black">“{query}”</span>}
@@ -937,10 +1129,24 @@ export default function App() {
                     const tilt = i % 3 === 0 ? "-0.7deg" : i % 3 === 1 ? "0.6deg" : "-0.3deg";
                     return (
                       <article key={g.name} data-reveal="pending" className="collage-card flex min-w-0 flex-col overflow-hidden rounded-[18px] border-2 border-black bg-white shadow-[3px_3px_0_#000] sm:rounded-[22px] sm:shadow-[4px_4px_0_#000]" style={{ "--tilt": tilt, "--reveal-delay": `${(i % 4) * 45}ms` } as React.CSSProperties}>
-                        <button type="button" onClick={() => setSelected(g)} className="relative block w-full overflow-hidden text-left" aria-label={`View details — ${g.name}`}><img src={g.img} alt={g.name} className="card-thumb aspect-[4/3] w-full object-cover" loading="lazy" /><span className="absolute left-2 top-2 rotate-[-3deg] rounded-full bg-[var(--sun)] px-2 py-0.5 text-[9px] font-black shadow-[1px_1px_0_#000] sm:left-3 sm:top-3 sm:px-3 sm:py-1 sm:text-[10px] sm:shadow-[2px_2px_0_#000]">{g.category.toUpperCase()}</span></button>
+                        <OldProductSlider
+                          imgs={g.imgs}
+                          alt={g.name}
+                          aspectClass="aspect-[4/3]"
+                          onImageClick={(slideIdx) => {
+                            setSelectedSlide(slideIdx);
+                            setSelected(g);
+                          }}
+                          badge={
+                            <span className={`pointer-events-none absolute left-2 top-2 z-10 rotate-[-3deg] rounded-full border border-black px-2 py-0.5 text-[9px] font-black shadow-[1px_1px_0_#000] sm:left-3 sm:top-3 sm:px-3 sm:py-1 sm:text-[10px] sm:shadow-[2px_2px_0_#000] ${g.category === "seasonal" ? "bg-[var(--coral)] text-white" : "bg-[var(--sun)] text-black"}`}>{g.category.toUpperCase()}</span>
+                          }
+                        />
                         <div className="flex flex-1 flex-col p-3 sm:p-4 lg:p-5">
-                          <h2 className="text-[13px] font-bold leading-[1.2] [overflow-wrap:anywhere] sm:text-[16px] lg:text-[19px]"><button type="button" onClick={() => setSelected(g)} className="text-left hover:underline">{g.name}</button></h2>
-                          <p className="mt-1.5 text-[13px] font-extrabold text-[var(--blue)] tabular-nums sm:text-[15px]">{formatIdr(g.price)}</p>
+                          <h2 className="text-[13px] font-bold leading-[1.2] [overflow-wrap:anywhere] sm:text-[16px] lg:text-[19px]"><button type="button" onClick={() => { setSelectedSlide(0); setSelected(g); }} className="text-left hover:underline">{g.name}</button></h2>
+                          <div className="mt-1.5 flex flex-wrap items-center justify-between gap-1.5">
+                            <p className="text-[13px] font-extrabold text-[var(--blue)] tabular-nums sm:text-[15px]">{formatIdr(g.price)}</p>
+                            <span className="rounded-full border border-black bg-[var(--mint)] px-2 py-0.5 text-[9px] font-black text-black">CUSTOMIZABLE</span>
+                          </div>
                           <p className="mt-2 hidden text-[14px] leading-[1.6] text-black/65 sm:block">{g.desc}</p>
                           <div className="mt-auto flex flex-col gap-1.5 pt-3 sm:flex-row sm:flex-wrap sm:gap-2 sm:pt-4">
                             {qty === 0 ? (
@@ -1006,7 +1212,7 @@ export default function App() {
                                 </button>
                               </div>
                             )}
-                            <button type="button" onClick={() => setSelected(g)} className="neo-btn rounded-full border-2 border-black bg-white px-3 py-1.5 text-center text-[11px] font-bold sm:px-3.5 sm:py-2 sm:text-[13px]">Details</button>
+                            <button type="button" onClick={() => { setSelectedSlide(0); setSelected(g); }} className="neo-btn cursor-pointer rounded-full border-2 border-black bg-white px-3 py-1.5 text-center text-[11px] font-bold sm:px-3.5 sm:py-2 sm:text-[13px]">Details</button>
                             <button type="button" onClick={() => setOpen(open === g.name ? null : g.name)} aria-expanded={open === g.name} className="neo-btn rounded-full bg-black px-3 py-1.5 text-[11px] font-bold text-white sm:px-3.5 sm:py-2 sm:text-[13px]">{open === g.name ? "Hide −" : "Contents +"}</button>
                           </div>
                           {open === g.name && (<div className="contents-pop mt-3 flex flex-wrap gap-1.5 border-t border-black/10 pt-3">{g.items.map((it) => (<span key={it} className="rounded-full border border-black/10 bg-black/[0.03] px-2 py-0.5 text-[10px] font-medium [overflow-wrap:anywhere] sm:px-2.5 sm:py-1 sm:text-[12px]">{it}</span>))}</div>)}
@@ -1099,7 +1305,10 @@ export default function App() {
           <dialog
             ref={detailDialogRef}
             aria-labelledby={selected ? "detail-modal-title" : undefined}
-            onClose={() => setSelected(null)}
+            onClose={() => {
+              setSelected(null);
+              setSelectedSlide(0);
+            }}
             onClick={(e) => {
               if (isOutsideDialog(e, e.currentTarget)) setSelected(null);
             }}
@@ -1107,15 +1316,32 @@ export default function App() {
           >
             {selected && (
               <div className="relative">
-                <button type="button" onClick={() => setSelected(null)} className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full border-2 border-black bg-white text-lg font-black shadow-[2px_2px_0_#000]" aria-label="Close product details">✕</button>
-                <div className="relative">
-                  <img ref={detailImgRef} src={selected.img} alt={selected.name} className="aspect-[16/10] w-full object-cover sm:aspect-[16/9]" />
-                  <span className="absolute left-4 top-4 rotate-[-3deg] rounded-full bg-[var(--sun)] px-3 py-1 text-[11px] font-black shadow-[2px_2px_0_#000]">{selected.category.toUpperCase()}</span>
-                </div>
+                <button type="button" onClick={() => setSelected(null)} className="absolute right-3 top-3 z-20 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border-2 border-black bg-white text-lg font-black shadow-[2px_2px_0_#000]" aria-label="Close product details">✕</button>
+                <OldProductSlider
+                  imgs={selected.imgs}
+                  alt={selected.name}
+                  initialSlide={selectedSlide}
+                  aspectClass="aspect-[16/10] sm:aspect-[16/9]"
+                  showThumbs
+                  eager
+                  imageRef={detailImgRef}
+                  badge={
+                    <span className={`pointer-events-none absolute left-4 top-4 z-10 rotate-[-3deg] rounded-full border border-black px-3 py-1 text-[11px] font-black shadow-[2px_2px_0_#000] ${selected.category === "seasonal" ? "bg-[var(--coral)] text-white" : "bg-[var(--sun)] text-black"}`}>{selected.category.toUpperCase()}</span>
+                  }
+                />
                 <div className="p-5 sm:p-7">
                   <h1 id="detail-modal-title" className="pr-10 text-[clamp(1.5rem,4vw,2.1rem)] font-extrabold leading-[1.15] [overflow-wrap:anywhere]">{selected.name}</h1>
                   <p className="mt-2 text-xl font-black text-[var(--blue)] tabular-nums">{formatIdr(selected.price)}</p>
                   <p className="mt-3 text-[15px] leading-relaxed text-black/70">{selected.desc}</p>
+                  <div role="note" style={{ background: "rgba(183, 242, 200, 0.38)" }} className="mt-4 flex items-start gap-3 rounded-[18px] border-2 border-black p-3.5 shadow-[3px_3px_0_#000]">
+                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border-2 border-black bg-[var(--sun)] text-black">
+                      <Palette className="h-4 w-4" />
+                    </span>
+                    <div className="text-[13px] leading-snug">
+                      <p className="font-black text-black">Customizable Product</p>
+                      <p className="mt-0.5 text-black/75">Add your logo, custom colors, ribbon & greeting card, or swap box items to match your event budget before production.</p>
+                    </div>
+                  </div>
                   <p className="mt-6 text-[11px] font-black tracking-[0.22em] text-[var(--blue)]">WHAT’S INSIDE</p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {selected.items.map((it) => (
@@ -1141,7 +1367,7 @@ export default function App() {
                         addToCart(selected, detailQty, src, () => setCartOpen(true));
                         setSelected(null);
                       }}
-                      className="flex-1 rounded-full border-2 border-black bg-[var(--blue)] px-5 py-3 text-center text-sm font-extrabold text-white shadow-[3px_3px_0_#000]"
+                      className="neo-btn flex-1 cursor-pointer rounded-full border-2 border-black bg-[var(--blue)] px-5 py-3 text-center text-sm font-extrabold text-white shadow-[3px_3px_0_#000]"
                     >
                       Add to Cart • {formatIdr(selected.price * detailQty)}
                     </button>

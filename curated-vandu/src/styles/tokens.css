@@ -1,6 +1,6 @@
 @font-face {
   font-family: 'satoshi';
-  src: url('/curated-vandu/fonts/satoshi.woff2') format('woff2');
+  src: url('/fonts/satoshi.woff2') format('woff2');
   font-display: swap;
   font-weight: 300 900;
   font-style: normal;
@@ -8,7 +8,7 @@
 
 @font-face {
   font-family: 'serifItalic';
-  src: url('/curated-vandu/fonts/serif-italic.woff2') format('woff2');
+  src: url('/fonts/serif-italic.woff2') format('woff2');
   font-display: swap;
   font-weight: 400;
   font-style: italic;
@@ -16,7 +16,7 @@
 
 @font-face {
   font-family: 'serifNum';
-  src: url('/curated-vandu/fonts/serif-num.woff2') format('woff2');
+  src: url('/fonts/serif-num.woff2') format('woff2');
   font-display: swap;
   font-weight: 400;
   font-style: normal;
@@ -33,6 +33,18 @@
   --adb-card: #fbfaf5;
   --adb-stone: #b7b7b3;
   --adb-graphite: #5c5c55;
+
+  /* Joyful creative palette inspired by colorful merch & brand kits */
+  --joy-cobalt: #1649ff;
+  --joy-cobalt-deep: #0f2f8f;
+  --joy-cobalt-soft: #eef2ff;
+  --joy-sun: #ffb800;
+  --joy-sun-soft: #fff6d6;
+  --joy-coral: #e03e2d;
+  --joy-coral-soft: #ffefed;
+  --joy-emerald: #178a4b;
+  --joy-emerald-soft: #eaf9f0;
+  --joy-teal: #0e7ea8;
 
   --adb-font-sans: 'satoshi', 'Helvetica Neue', Arial, sans-serif;
   --adb-font-serif: 'serifItalic', Georgia, 'Times New Roman', serif;
@@ -95,7 +107,7 @@
   --adb-line: rgba(15, 15, 15, 0.12);
   --adb-line-strong: rgba(15, 15, 15, 0.38);
   --adb-tint: rgba(15, 15, 15, 0.05);
-  --adb-positive: #3e7a2c;
+  --adb-positive: #178a4b;
 
   --adb-z-header: 60;
   --adb-z-menu: 80;

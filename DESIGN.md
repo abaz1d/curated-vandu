@@ -3,6 +3,10 @@ name: CURATED — The Art of Gifting
 description: Editorial luxury minimalist gifting catalog and cart experience built on monochrome ink/paper contrast with sharp lime precision accents.
 colors:
   lime-signal: "#cdff00"
+  joy-cobalt: "#1649ff"
+  joy-sun: "#ffb800"
+  joy-coral: "#e03e2d"
+  joy-emerald: "#178a4b"
   ink-obsidian: "#101010"
   ink-soft: "#161616"
   warm-paper: "#f4f3eb"
@@ -88,6 +92,12 @@ A strictly restrained monochrome palette punctuated by a single electric lime in
 ### Primary
 - **Lime Signal** (`#cdff00`): Active dots, radial button hover fill, floating Menu orb, active filter indicators, and text selection highlight.
 
+### Joyful Creative Accents
+- **Joy Cobalt** (`#1649ff` / `--joy-cobalt`): Primary action accents, `CORPORATE` category pills, active thumbnail outlines, and focus highlights.
+- **Joy Sun** (`#ffb800` / `--joy-sun`): Hero italic highlight, active slide dot indicators, slider arrow hover, and soft warm customization callout wash (`--joy-sun-soft: #fff6d6`).
+- **Joy Coral** (`#e03e2d` / `--joy-coral`): `SEASONAL` category pills, story quote tags, and creative milestone markers.
+- **Joy Emerald** (`#178a4b` / `--joy-emerald`): Cart confirmation highlights, customization readiness indicators, and multi-address shipping steps.
+
 ### Neutral
 - **Ink Obsidian** (`#101010`): Primary ink on light surfaces, dark hero/footer ground, primary button surface, and active courier cards.
 - **Ink Soft** (`#161616`): Raised dark card surface inside `.adb-ink` sections.
@@ -159,9 +169,12 @@ Sharp architectural geometry anchored by `--adb-radius: 4px` across buttons, car
 - **Border:** `1px solid rgba(15, 15, 15, 0.12)` (`rgba(15, 15, 15, 0.38)` on hover).
 - **Internal Padding:** `18px` on product cards, `24px–40px` on monoliths and modals.
 
-### Inputs / Fields
+### Inputs / Fields & Interactive Extensions
 - **Style:** `4px` radius, `1px solid rgba(15, 15, 15, 0.38)` border, `#ffffff` background, `40px` min-height.
-- **Focus:** Inherits `2px` high-contrast `:focus-visible` outline.
+- **Numeric Quantity Input (`QtyInput`):** Direct keyboard digit input (`inputMode="numeric"`) with select-on-focus, `Enter`/`Escape`/`ArrowUp`/`ArrowDown` shortcuts, and `tabular-nums`.
+- **Product Photo Slider (`ProductSlider`):** Scroll-snap horizontal multi-angle gallery with prev/next arrows, dot pagination, slide counter, and optional thumbnail strip (`showThumbs`).
+- **Customization Alert (`.cur-custom-alert`):** Full `1px` perimeter border + soft multi-stop joyful tint + leading icon badge (no one-sided border stripes) highlighting custom branding & item flexibility.
+- **Focus:** Inherits `2px` high-contrast `:focus-visible` outline; Top-Layer `<dialog>` modals suppress the custom `.v5-cur` cursor (`data-modal-open`) so native pointer/text cursors remain visible inside dialogs.
 
 ### Navigation
 - **Adaptive Header (`.v5c-bar`)**: Fixed `72px` (`64px` mobile), `backdrop-filter: blur(16px)`, flips `.is-over-dark` polarity over `#101010` sections; houses `CURATED.` mark, 6-view desktop links with lime underline, Cart pill with live count & IDR total, and `Menu` dot trigger.

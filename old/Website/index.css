@@ -14,6 +14,8 @@
   --pink:#FF9EC6;
   --mint:#B7F2C8;
   --peach:#FFC7A8;
+  --coral:#FF5A4E;
+  --emerald:#1F9D55;
 }
 *{ -webkit-tap-highlight-color: transparent; }
 html{ scroll-behavior:smooth; }
@@ -158,7 +160,17 @@ dialog.detail-modal[open]{
 .neo-btn:active:not(:disabled){ transform:translate3d(1.5px,1.5px,0); }
 .collage-card .card-thumb{ transition:transform .42s cubic-bezier(.16,1,.3,1); }
 .collage-card:hover .card-thumb{ transform:scale(1.045); }
+dialog[open] button:not(:disabled), dialog[open] a[href], button:not(:disabled){ cursor:pointer; }
+dialog[open] input{ cursor:text; }
+.old-slider-track{
+  display:flex; overflow-x:auto; scroll-snap-type:x mandatory;
+  scroll-behavior:smooth; scrollbar-width:none; -ms-overflow-style:none;
+  -webkit-overflow-scrolling:touch; touch-action:pan-y;
+}
+.old-slider-track::-webkit-scrollbar{ display:none; }
+.old-slider-slide{ flex:0 0 100%; width:100%; scroll-snap-align:start; scroll-snap-stop:always; }
 @media (prefers-reduced-motion: reduce){
+  .old-slider-track{ scroll-behavior:auto; }
   .joy-logo,.confetti-dot,.floaty,.floaty-slow,.spin-slow,.marquee-track,.pop-in,.cart-swish,.cart-recoil,.cart-row{ animation:none !important; transition:none !important; }
   .page-enter,[data-reveal="visible"],.contents-pop,.total-flash{ animation:fadeOnly .16s ease both !important; }
   [data-reveal-ready="true"] [data-reveal="pending"]{ transform:rotate(var(--tilt, 0deg)); }
