@@ -393,23 +393,6 @@ dialog[open] :is(input, textarea) {
   }
 }
 
-.cur-contents-panel {
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px solid var(--adb-line);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  animation: cur-expand-in 240ms var(--adb-e-out) both;
-}
-
-@keyframes cur-expand-in {
-  from {
-    opacity: 0;
-    transform: translate3d(0, -6px, 0);
-  }
-}
-
 .cur-stage-swap {
   animation: cur-stage-in 280ms var(--adb-e-out) both;
 }
@@ -2360,7 +2343,6 @@ dialog.cur-drawer[open]:where(:not([data-closing])) {
   .adb-lines > span,
   .adb-reveal,
   .cur-view-enter,
-  .cur-contents-panel,
   .cur-stage-swap,
   .cur-stepper-in,
   .h5-line,

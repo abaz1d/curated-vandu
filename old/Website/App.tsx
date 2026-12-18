@@ -461,7 +461,6 @@ export default function App() {
   const [page, setPage] = useState<PageId>("landing");
   const [category, setCategory] = useState<FilterCat>("all");
   const [query, setQuery] = useState("");
-  const [open, setOpen] = useState<string | null>(null);
   const [selected, setSelected] = useState<Product | null>(null);
   const [selectedSlide, setSelectedSlide] = useState(0);
   const [detailQty, setDetailQty] = useState(1);
@@ -910,12 +909,10 @@ export default function App() {
 
   const go = (id: PageId) => {
     setPage(id);
-    setOpen(null);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
   const pickCategory = (c: FilterCat) => {
     setCategory(c);
-    setOpen(null);
     if (page !== "products") setPage("products");
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -1148,7 +1145,7 @@ export default function App() {
                             <span className="rounded-full border border-black bg-[var(--mint)] px-2 py-0.5 text-[9px] font-black text-black">CUSTOMIZABLE</span>
                           </div>
                           <p className="mt-2 hidden text-[14px] leading-[1.6] text-black/65 sm:block">{g.desc}</p>
-                          <div className="mt-auto flex flex-col gap-1.5 pt-3 sm:flex-row sm:flex-wrap sm:gap-2 sm:pt-4">
+                          <div className="mt-auto flex flex-col gap-1.5 pt-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-1.5 sm:pt-4">
                             {qty === 0 ? (
                               <button
                                 type="button"
@@ -1160,12 +1157,12 @@ export default function App() {
                                       e.currentTarget,
                                   )
                                 }
-                                className="neo-btn inline-flex items-center justify-center gap-1 rounded-full bg-[var(--blue)] px-3 py-2 text-center text-[11px] font-bold text-white shadow-[2px_2px_0_#000] sm:px-4 sm:py-2 sm:text-[13px]"
+                                className="neo-btn inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-full bg-[var(--blue)] px-3 py-2 text-center text-[11px] font-bold text-white shadow-[2px_2px_0_#000] sm:flex-1 sm:px-3 sm:py-2 sm:text-[12px]"
                               >
                                 <Plus className="h-3.5 w-3.5" /> Add to Cart
                               </button>
                             ) : (
-                              <div className="inline-flex items-center justify-between gap-2 rounded-full border-2 border-black bg-[var(--mint)] px-2 py-1 shadow-[2px_2px_0_#000]">
+                              <div className="inline-flex items-center justify-between gap-1 rounded-full border-2 border-black bg-[var(--mint)] px-2 py-1 shadow-[2px_2px_0_#000] sm:flex-1">
                                 <button
                                   type="button"
                                   onClick={(e) =>
@@ -1212,10 +1209,8 @@ export default function App() {
                                 </button>
                               </div>
                             )}
-                            <button type="button" onClick={() => { setSelectedSlide(0); setSelected(g); }} className="neo-btn cursor-pointer rounded-full border-2 border-black bg-white px-3 py-1.5 text-center text-[11px] font-bold sm:px-3.5 sm:py-2 sm:text-[13px]">Details</button>
-                            <button type="button" onClick={() => setOpen(open === g.name ? null : g.name)} aria-expanded={open === g.name} className="neo-btn rounded-full bg-black px-3 py-1.5 text-[11px] font-bold text-white sm:px-3.5 sm:py-2 sm:text-[13px]">{open === g.name ? "Hide −" : "Contents +"}</button>
+                            <button type="button" onClick={() => { setSelectedSlide(0); setSelected(g); }} className="neo-btn shrink-0 cursor-pointer rounded-full border-2 border-black bg-white px-3 py-1.5 text-center text-[11px] font-bold sm:px-3 sm:py-2 sm:text-[12px]">Details</button>
                           </div>
-                          {open === g.name && (<div className="contents-pop mt-3 flex flex-wrap gap-1.5 border-t border-black/10 pt-3">{g.items.map((it) => (<span key={it} className="rounded-full border border-black/10 bg-black/[0.03] px-2 py-0.5 text-[10px] font-medium [overflow-wrap:anywhere] sm:px-2.5 sm:py-1 sm:text-[12px]">{it}</span>))}</div>)}
                         </div>
                       </article>
                     );

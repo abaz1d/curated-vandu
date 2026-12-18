@@ -398,7 +398,6 @@ function ProductsView({
   onAddToCart: (p: Product, qty: number, sourceEl?: Element | null) => void;
   onSetItemQty: (name: string, nextQty: number) => void;
 }) {
-  const [openContents, setOpenContents] = useState<string | null>(null);
   const { ref: headRef, inView: headIn } = useInView<HTMLHeadingElement>(0.15);
   const gridRef = useScrollRevealList(`products:${category}:${query}`);
 
@@ -518,7 +517,6 @@ function ProductsView({
         <div ref={gridRef} className="cur-prod-grid">
           {filtered.map((g) => {
             const qty = cart[g.name] ?? 0;
-            const isExpanded = openContents === g.name;
             return (
               <article key={g.name} data-reveal-item className="cur-prod-card">
                 <ProductSlider
@@ -614,38 +612,7 @@ function ProductsView({
                     >
                       Details
                     </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setOpenContents(isExpanded ? null : g.name)}
-                      aria-expanded={isExpanded}
-                      className="adb-btn adb-btn--secondary adb-btn--sm"
-                    >
-                      {isExpanded ? 'Hide −' : 'Contents +'}
-                    </button>
                   </div>
-
-                  {isExpanded && (
-                    <div className="cur-contents-panel">
-                      {g.items.map((it) => (
-                        <span
-                          key={it}
-                          style={{
-                            padding: '4px 9px',
-                            borderRadius: 4,
-                            border: '1px solid var(--adb-line)',
-                            background: 'var(--joy-cobalt-soft)',
-                            color: 'var(--adb-ink)',
-                            fontSize: 12,
-                            fontWeight: 500,
-                            overflowWrap: 'anywhere',
-                          }}
-                        >
-                          {it}
-                        </span>
-                      ))}
-                    </div>
-                  )}
                 </div>
               </article>
             );
