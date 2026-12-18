@@ -41,9 +41,11 @@ jobs:
 
       - name: Assemble GitHub Pages site
         run: |
-          mkdir -p _site/old
+          mkdir -p _site/old _site/deck
           cp -R curated-vandu/dist/. _site/
           cp -R old/runner/dist/. _site/old/
+          cp curated-presentation.html _site/deck/index.html
+          cp curated-presentation.html _site/curated-presentation.html
           touch _site/.nojekyll
 
       - name: Upload Pages artifact

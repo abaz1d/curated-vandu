@@ -1,8 +1,18 @@
 "$schema" = "https://open-api.netlify.com/netlify.schema.json"
 
 [build]
-  command = "cd old/runner && npm ci && VITE_BASE_PATH=/ npm run build"
-  publish = "old/runner/dist"
+  command = "(cd curated-vandu && npm ci && VITE_BASE_PATH=/ npm run build) && (cd old/runner && npm ci && VITE_BASE_PATH=/old/ npm run build) && rm -rf _site && mkdir -p _site/old _site/deck && cp -R curated-vandu/dist/. _site/ && cp -R old/runner/dist/. _site/old/ && cp curated-presentation.html _site/deck/index.html && cp curated-presentation.html _site/curated-presentation.html"
+  publish = "_site"
+
+[[redirects]]
+  from = "/old/*"
+  to = "/old/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/deck/*"
+  to = "/deck/index.html"
+  status = 200
 
 [[redirects]]
   from = "/*"
