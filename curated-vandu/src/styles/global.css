@@ -1467,8 +1467,8 @@ html:not([data-v5-past]) .v5c-mtrig__dot {
   gap: 14px 20px;
   padding: 16px 20px;
   border-radius: var(--adb-radius);
-  border: 1px solid rgba(22, 73, 255, 0.28);
-  background: linear-gradient(120deg, var(--joy-sun-soft) 0%, var(--joy-cobalt-soft) 55%, var(--joy-emerald-soft) 100%);
+  border: 1px solid rgba(44, 158, 66, 0.3);
+  background: rgba(44, 158, 66, 0.1);
   color: var(--adb-ink);
 }
 
@@ -1490,8 +1490,8 @@ html:not([data-v5-past]) .v5c-mtrig__dot {
   width: 34px;
   height: 34px;
   border-radius: var(--adb-radius);
-  background: var(--joy-cobalt);
-  color: var(--joy-sun);
+  background: var(--adb-lime);
+  color: var(--adb-white);
   display: grid;
   place-items: center;
   flex: none;

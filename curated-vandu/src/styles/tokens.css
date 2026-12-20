@@ -34,10 +34,10 @@
   --adb-stone: #b7b7b3;
   --adb-graphite: #5c5c55;
 
-  /* Joyful creative palette inspired by colorful merch & brand kits */
-  --joy-cobalt: #1649ff;
-  --joy-cobalt-deep: #0f2f8f;
-  --joy-cobalt-soft: #eef2ff;
+  /* Brand accent tokens */
+  --joy-cobalt: #2c9e42;
+  --joy-cobalt-deep: #1f7a31;
+  --joy-cobalt-soft: rgba(44, 158, 66, 0.1);
   --joy-sun: #ffb800;
   --joy-sun-soft: #fff6d6;
   --joy-coral: #eb5f5f;
