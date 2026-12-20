@@ -1751,7 +1751,7 @@ html:not([data-v5-past]) .v5c-mtrig__dot {
 .cur-thumb-btn.is-active,
 .cur-thumb-btn:hover {
   opacity: 1;
-  border-color: var(--joy-cobalt);
+  border-color: var(--adb-lime);
 }
 
 .cur-thumb-btn img {
@@ -1792,7 +1792,7 @@ html:not([data-v5-past]) .v5c-mtrig__dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--adb-white);
+  background: var(--joy-sun);
 }
 
 .cur-prod-card__body {

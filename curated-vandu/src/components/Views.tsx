@@ -506,7 +506,7 @@ function ProductsView({
             target="_blank"
             rel="noopener"
             className="adb-btn adb-btn--primary adb-btn--sm"
-            style={{ backgroundColor: 'var(--joy-cobalt)', color: 'var(--adb-white)' }}
+            style={{ backgroundColor: 'var(--adb-lime)', color: 'var(--adb-white)' }}
           >
             <span>Discuss Custom Order</span>
             <span className="adb-btn__arrow" aria-hidden="true">→</span>
@@ -660,7 +660,7 @@ function OrderView() {
           className={`text-display adb-lines ${headIn ? 'is-in' : ''}`}
         >
           <span>From chat</span>
-          <span className="adb-serif-i" style={{ color: 'var(--joy-cobalt)' }}>
+          <span className="adb-serif-i" style={{ color: 'var(--joy-coral)' }}>
             to delivered.
           </span>
         </h1>
@@ -773,8 +773,8 @@ function OrderView() {
         </div>
 
         <div className="cur-vision-grid" style={{ marginTop: 40 }}>
-          <div className="cur-monolith" style={{ background: 'var(--joy-sun-soft)', display: 'flex', gap: 16, alignItems: 'flex-start' }}>
-            <PackageCheck size={24} style={{ flex: 'none', marginTop: 2, color: 'var(--joy-cobalt)' }} />
+          <div className="cur-monolith" style={{ background: 'var(--joy-emerald-soft)', display: 'flex', gap: 16, alignItems: 'flex-start' }}>
+            <PackageCheck size={24} style={{ flex: 'none', marginTop: 2, color: 'var(--joy-emerald)' }} />
             <div>
               <h2 style={{ margin: 0, fontSize: 18, fontWeight: 700 }}>Flexible minimum order</h2>
               <p style={{ margin: '6px 0 0', fontSize: 14.5, color: 'var(--adb-graphite)' }}>

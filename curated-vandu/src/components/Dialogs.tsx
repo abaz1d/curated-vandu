@@ -201,13 +201,14 @@ export function ProductDetailDialog({
                       gap: 6,
                       padding: '6px 11px',
                       borderRadius: 'var(--adb-radius)',
-                      border: '1px solid var(--adb-line)',
-                      background: 'var(--joy-cobalt-soft)',
+                      border: '1px solid rgba(16, 16, 16, 0.14)',
+                      background: 'rgba(16, 16, 16, 0.06)',
+                      color: 'var(--adb-ink)',
                       fontSize: 13.5,
                       fontWeight: 500,
                     }}
                   >
-                    <Check size={14} style={{ color: 'var(--joy-cobalt)' }} />
+                    <Check size={14} style={{ color: 'var(--adb-ink)' }} />
                     <span>{it}</span>
                   </span>
                 ))}
@@ -387,8 +388,8 @@ export function CartDrawer({
                 display: 'grid',
                 placeItems: 'center',
                 borderRadius: 'var(--adb-radius)',
-                background: 'var(--joy-cobalt)',
-                color: 'var(--joy-sun)',
+                background: 'var(--adb-lime)',
+                color: 'var(--adb-white)',
               }}
             >
               <ShoppingBag size={18} />
@@ -564,7 +565,7 @@ export function CartDrawer({
                     fontSize: 12,
                     fontWeight: 700,
                     letterSpacing: '0.14em',
-                    color: 'var(--joy-cobalt)',
+                    color: 'var(--adb-ink)',
                   }}
                 >
                   <Truck size={15} />
@@ -589,8 +590,8 @@ export function CartDrawer({
                           width: '100%',
                           padding: 14,
                           borderRadius: 'var(--adb-radius)',
-                          border: active ? '1px solid var(--joy-cobalt)' : '1px solid var(--adb-line)',
-                          background: active ? 'var(--joy-cobalt)' : 'var(--adb-white)',
+                          border: active ? '1px solid var(--adb-ink)' : '1px solid var(--adb-line)',
+                          background: active ? 'var(--adb-ink)' : 'var(--adb-white)',
                           color: active ? 'var(--adb-white)' : 'var(--adb-ink)',
                           textAlign: 'left',
                           cursor: 'pointer',
@@ -604,8 +605,8 @@ export function CartDrawer({
                                 width: 8,
                                 height: 8,
                                 borderRadius: '50%',
-                                background: active ? 'var(--joy-sun)' : 'transparent',
-                                border: active ? '1px solid var(--joy-sun)' : '1px solid var(--adb-line-strong)',
+                                background: active ? 'var(--adb-lime)' : 'transparent',
+                                border: active ? '1px solid var(--adb-lime)' : '1px solid var(--adb-line-strong)',
                                 transition: 'background-color 200ms ease, border-color 200ms ease',
                               }}
                             />
@@ -698,8 +699,6 @@ export function CartDrawer({
               style={{
                 width: '100%',
                 marginTop: 14,
-                backgroundColor: 'var(--joy-cobalt)',
-                color: 'var(--adb-white)',
               }}
             >
               <span>Checkout via WhatsApp</span>
