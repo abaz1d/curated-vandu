@@ -159,7 +159,7 @@ function LandingView({
               style={{ maxWidth: '20ch' }}
             >
               <span>Corporate & seasonal editions,</span>
-              <span className="adb-serif-i" style={{ color: 'var(--adb-lime)' }}>
+              <span className="adb-serif-i" style={{ color: 'var(--joy-coral)' }}>
                 crafted to share.
               </span>
             </h2>
@@ -266,7 +266,7 @@ function WhyView({ onGo }: { onGo: (id: PageId) => void }) {
           style={{ maxWidth: '18ch' }}
         >
           <span>Not just a gift.</span>
-          <span className="adb-serif-i" style={{ color: 'var(--joy-cobalt)' }}>
+          <span className="adb-serif-i" style={{ color: 'var(--joy-coral)' }}>
             A little party in a box.
           </span>
         </h1>
@@ -931,7 +931,7 @@ function ContactView() {
           style={{ maxWidth: '18ch' }}
         >
           <span>Let’s make your gift</span>
-          <span className="adb-serif-i" style={{ color: 'var(--joy-cobalt)' }}>
+          <span className="adb-serif-i" style={{ color: 'var(--joy-coral)' }}>
             unforgettable.
           </span>
         </h1>
