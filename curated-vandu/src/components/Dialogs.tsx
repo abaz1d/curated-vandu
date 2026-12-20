@@ -695,7 +695,7 @@ export function CartDrawer({
               href={whatsappCheckoutUrl}
               target="_blank"
               rel="noopener"
-              className="adb-btn adb-btn--primary"
+              className="adb-btn adb-btn--lime"
               style={{
                 width: '100%',
                 marginTop: 14,
