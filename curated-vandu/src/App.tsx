@@ -166,7 +166,7 @@ export function App() {
     const badge = document.createElement('span');
     badge.textContent = `+${qty}`;
     badge.style.cssText =
-      'position:absolute;right:-7px;top:-7px;background:#cdff00;color:#101010;border:1px solid #101010;border-radius:999px;padding:1px 6px;font-size:10px;font-weight:700;line-height:1.3;';
+      'position:absolute;right:-7px;top:-7px;background:#eb5f5f;color:#ffffff;border:1px solid #101010;border-radius:999px;padding:1px 6px;font-size:10px;font-weight:700;line-height:1.3;';
     puck.appendChild(badge);
     document.body.appendChild(puck);
 
@@ -198,7 +198,7 @@ export function App() {
         targetEl.animate(
           [
             { transform: 'scale(1)' },
-            { transform: 'scale(1.08)', borderColor: '#cdff00' },
+            { transform: 'scale(1.08)', borderColor: '#2c9e42' },
             { transform: 'scale(1)' },
           ],
           { duration: 320, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
@@ -326,7 +326,7 @@ export function App() {
               height: 18,
               borderRadius: '50%',
               background: 'var(--adb-lime)',
-              color: 'var(--adb-ink)',
+              color: 'var(--adb-white)',
               display: 'grid',
               placeItems: 'center',
             }}

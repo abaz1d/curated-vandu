@@ -177,7 +177,7 @@ export function ProductDetailDialog({
                 margin: '10px 0 0',
                 fontSize: 22,
                 fontWeight: 700,
-                color: 'var(--joy-cobalt)',
+                color: 'var(--adb-lime)',
                 fontVariantNumeric: 'tabular-nums',
               }}
             >
@@ -547,7 +547,7 @@ export function CartDrawer({
                             <Plus size={12} />
                           </button>
                         </div>
-                        <div style={{ fontSize: 14.5, fontWeight: 700, color: 'var(--joy-cobalt)', fontVariantNumeric: 'tabular-nums' }}>
+                        <div style={{ fontSize: 14.5, fontWeight: 700, color: 'var(--adb-lime)', fontVariantNumeric: 'tabular-nums' }}>
                           {formatIdr(lineTotal)}
                         </div>
                       </div>
@@ -681,7 +681,7 @@ export function CartDrawer({
               }}
             >
               <span style={{ fontSize: 15, fontWeight: 700 }}>Estimated Total</span>
-              <span style={{ fontSize: 22, fontWeight: 700, color: 'var(--joy-cobalt)', fontVariantNumeric: 'tabular-nums' }}>
+              <span style={{ fontSize: 22, fontWeight: 700, color: 'var(--adb-lime)', fontVariantNumeric: 'tabular-nums' }}>
                 {formatIdr(grandTotal)}
               </span>
             </div>

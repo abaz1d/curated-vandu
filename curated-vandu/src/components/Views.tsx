@@ -113,7 +113,7 @@ function LandingView({
             <span className="h5-h1__a">
               <span className="h5-line">CURATED — The Art</span>
             </span>
-            <span className="h5-h1__b" style={{ color: 'var(--joy-sun)' }}>
+            <span className="h5-h1__b" style={{ color: 'var(--joy-coral)' }}>
               of Gifting.
             </span>
           </h1>
@@ -159,7 +159,7 @@ function LandingView({
               style={{ maxWidth: '20ch' }}
             >
               <span>Corporate & seasonal editions,</span>
-              <span className="adb-serif-i" style={{ color: 'var(--joy-cobalt)' }}>
+              <span className="adb-serif-i" style={{ color: 'var(--adb-lime)' }}>
                 crafted to share.
               </span>
             </h2>
@@ -167,7 +167,6 @@ function LandingView({
               type="button"
               onClick={() => onGo('products')}
               className="adb-btn adb-btn--primary adb-btn--full-m"
-              style={{ backgroundColor: 'var(--joy-cobalt)', color: 'var(--adb-white)' }}
             >
               <span>Browse Full Catalog</span>
               <span className="adb-btn__arrow" aria-hidden="true">→</span>
@@ -204,7 +203,7 @@ function LandingView({
                     style={{
                       fontSize: 15,
                       fontWeight: 700,
-                      color: 'var(--joy-cobalt)',
+                      color: 'var(--adb-lime)',
                       whiteSpace: 'nowrap',
                       fontVariantNumeric: 'tabular-nums',
                     }}
@@ -1078,7 +1077,7 @@ export function Views(props: ViewsProps) {
           <div className="v5f-top">
             <p className="v5f-claim">
               We make gifting
-              <span className="adb-serif-i" style={{ color: 'var(--joy-sun)' }}>
+              <span className="adb-serif-i" style={{ color: 'var(--joy-coral)' }}>
                 unforgettable.
               </span>
             </p>

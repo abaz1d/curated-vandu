@@ -23,7 +23,7 @@
 }
 
 :root {
-  --adb-lime: #cdff00;
+  --adb-lime: #2c9e42;
   --adb-ink: #101010;
   --adb-ink-soft: #161616;
   --adb-ink-raised: #1f1f1e;
@@ -40,9 +40,9 @@
   --joy-cobalt-soft: #eef2ff;
   --joy-sun: #ffb800;
   --joy-sun-soft: #fff6d6;
-  --joy-coral: #e03e2d;
+  --joy-coral: #eb5f5f;
   --joy-coral-soft: #ffefed;
-  --joy-emerald: #178a4b;
+  --joy-emerald: #2c9e42;
   --joy-emerald-soft: #eaf9f0;
   --joy-teal: #0e7ea8;
 

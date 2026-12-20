@@ -6,7 +6,7 @@
 
 ::selection {
   background: var(--adb-lime);
-  color: var(--adb-ink);
+  color: var(--adb-white);
 }
 
 html {
@@ -486,14 +486,14 @@ dialog[open] :is(input, textarea) {
   background-color: var(--adb-ink);
   color: var(--adb-paper);
   --adb-btn-hv: var(--adb-lime);
-  --adb-btn-hc: var(--adb-ink);
+  --adb-btn-hc: var(--adb-white);
 }
 
 .adb-ink .adb-btn--primary {
   background-color: var(--adb-paper);
   color: var(--adb-ink);
   --adb-btn-hv: var(--adb-lime);
-  --adb-btn-hc: var(--adb-ink);
+  --adb-btn-hc: var(--adb-white);
 }
 
 .adb-btn--secondary {
@@ -508,12 +508,12 @@ dialog[open] :is(input, textarea) {
   background-color: var(--adb-white);
   color: var(--adb-ink);
   --adb-btn-hv: var(--adb-lime);
-  --adb-btn-hc: var(--adb-ink);
+  --adb-btn-hc: var(--adb-white);
 }
 
 .adb-btn--lime {
   background-color: var(--adb-lime);
-  color: var(--adb-ink);
+  color: var(--adb-white);
   border-color: rgba(16, 16, 16, 0.2);
   --adb-btn-hv: var(--adb-ink);
   --adb-btn-hc: var(--adb-paper);
@@ -622,7 +622,7 @@ dialog[open] :is(input, textarea) {
   right: 0;
   bottom: 2px;
   height: 1.5px;
-  background: var(--adb-lime);
+  background: var(--joy-coral);
 }
 
 @media (max-width: 1023px) {
@@ -673,8 +673,8 @@ dialog[open] :is(input, textarea) {
   height: 20px;
   padding: 0 5px;
   border-radius: 999px;
-  background: var(--adb-lime);
-  color: var(--adb-ink);
+  background: var(--joy-coral);
+  color: var(--adb-white);
   font-size: 11px;
   font-weight: 700;
   line-height: 1;
@@ -767,7 +767,7 @@ html:not([data-v5-past]) .v5c-mtrig__dot {
   border: 0;
   border-radius: var(--adb-radius);
   background: var(--adb-lime);
-  color: var(--adb-ink);
+  color: var(--adb-white);
   font-size: 13.5px;
   font-weight: 600;
   text-decoration: none;
@@ -856,7 +856,7 @@ html:not([data-v5-past]) .v5c-mtrig__dot {
   border: 1px solid var(--adb-ink);
   border-radius: 50%;
   background: var(--adb-lime);
-  color: var(--adb-ink);
+  color: var(--adb-white);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
   font-family: var(--adb-font-sans);
   font-size: max(12.5px, calc(var(--v5c-orb) * 0.17));
@@ -1258,7 +1258,7 @@ html:not([data-v5-past]) .v5c-mtrig__dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--adb-lime);
+  background: var(--joy-coral);
 }
 
 .h5-n1a__lnk span {
@@ -1792,7 +1792,7 @@ html:not([data-v5-past]) .v5c-mtrig__dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--joy-sun);
+  background: var(--adb-white);
 }
 
 .cur-prod-card__body {
@@ -1830,7 +1830,7 @@ html:not([data-v5-past]) .v5c-mtrig__dot {
   margin: 8px 0 0;
   font-size: 15.5px;
   font-weight: 700;
-  color: var(--joy-cobalt);
+  color: var(--adb-lime);
   font-variant-numeric: tabular-nums;
 }
 
