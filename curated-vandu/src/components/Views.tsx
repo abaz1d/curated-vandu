@@ -421,7 +421,7 @@ function ProductsView({
               className={`text-display adb-lines ${headIn ? 'is-in' : ''}`}
             >
               <span>Curated sets,</span>
-              <span className="adb-serif-i" style={{ color: 'var(--joy-cobalt)' }}>
+              <span className="adb-serif-i" style={{ color: 'var(--joy-coral)' }}>
                 ready to brand.
               </span>
             </h1>
@@ -565,8 +565,6 @@ function ProductsView({
                         className="adb-btn adb-btn--primary adb-btn--sm"
                         style={{
                           flex: '1 1 auto',
-                          backgroundColor: 'var(--joy-cobalt)',
-                          color: 'var(--adb-white)',
                         }}
                       >
                         <Plus size={14} />

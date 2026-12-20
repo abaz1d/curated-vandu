@@ -276,8 +276,6 @@ export function ProductDetailDialog({
                 style={{
                   flex: '1 1 220px',
                   fontVariantNumeric: 'tabular-nums',
-                  backgroundColor: 'var(--joy-cobalt)',
-                  color: 'var(--adb-white)',
                   cursor: 'pointer',
                 }}
               >
