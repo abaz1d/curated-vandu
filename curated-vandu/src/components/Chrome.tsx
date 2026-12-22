@@ -275,7 +275,7 @@ export function Chrome({
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 4, padding: 6, height: '100%', background: 'var(--adb-paper)' }}>
             <img src={BRAND_ASSETS.customSetUrl} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 2 }} />
             <img src={BRAND_ASSETS.chocolateBoxesUrl} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 2 }} />
-            <img src={BRAND_ASSETS.tumblerChristmasMerahUrl} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 2 }} />
+            <img src={BRAND_ASSETS.teaSetUrl} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 2 }} />
           </div>
         );
       case 'order':

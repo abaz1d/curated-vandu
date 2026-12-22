@@ -70,7 +70,7 @@ function LandingView({
   const featuredNames = [
     'Gold Eid Hamper',
     'Chocolate Gift Boxes',
-    'Red Christmas Tumbler',
+    'Tea Set Hamper',
   ];
   const featured = featuredNames
     .map((name) => products.find((p) => p.name === name))
@@ -97,7 +97,7 @@ function LandingView({
           <div className="h5-hero__mosaic">
             <img src={BRAND_ASSETS.goldEidUrl} alt="" />
             <img src={BRAND_ASSETS.chocolateBoxesUrl} alt="" />
-            <img src={BRAND_ASSETS.tumblerChristmasMerahUrl} alt="" />
+            <img src={BRAND_ASSETS.teaSetUrl} alt="" />
           </div>
           <div className="h5-hero__scrim" />
         </div>
